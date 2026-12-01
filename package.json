@@ -1,7 +1,7 @@
 {
   "name": "ohmydiagrams",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,9 @@
     "test": "bun test",
     "mcp": "bun mcp/server.ts",
     "planilla": "bun scripts/planilla.ts",
-    "format": "oxfmt ."
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",

@@ -37,11 +37,7 @@ const SPEC = `# Modelo
 
 test('a slice keeps only the cases that actor starts', () => {
   const slice = sliceForActor(parsePlanilla(SPEC), 'Solicitante')
-  expect(slice.useCases.map((useCase) => useCase.code).sort()).toEqual([
-    'CU-03',
-    'CU-05',
-    'CU-N',
-  ])
+  expect(slice.useCases.map((useCase) => useCase.code).sort()).toEqual(['CU-03', 'CU-05', 'CU-N'])
 })
 
 test('an included case travels with the case that includes it', () => {

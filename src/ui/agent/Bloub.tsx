@@ -1,13 +1,5 @@
 import { useEffect, useId, useRef, type RefObject } from 'react'
-import {
-  MOODS,
-  approach,
-  bodyPath,
-  eyePath,
-  rgb,
-  type AgentMood,
-  type Pose,
-} from './pose'
+import { MOODS, approach, bodyPath, eyePath, rgb, type AgentMood, type Pose } from './pose'
 
 interface Props {
   /** Rendered size in pixels. Legible from about 18px up. */
@@ -32,21 +24,14 @@ const BLINK_GAP_MIN_S = 1.8
 const BLINK_GAP_VAR_S = 3.6
 
 const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * The agent, as a face. It is driven by one animation frame loop that writes
  * SVG attributes directly: React renders the element once and never re-renders
  * it for the animation, so a busy canvas costs no reconciliation.
  */
-export default function Bloub({
-  size = 24,
-  mood = 'idle',
-  gaze,
-  className = '',
-  title,
-}: Props) {
+export default function Bloub({ size = 24, mood = 'idle', gaze, className = '', title }: Props) {
   const gradientId = useId()
   const root = useRef<SVGGElement>(null)
   const body = useRef<SVGPathElement>(null)
@@ -84,9 +69,7 @@ export default function Bloub({
       const gazeX = aim
         ? aim.x * 3.2
         : 2.4 * Math.sin(clock * 0.7) + 1.1 * Math.sin(clock * 0.29 + 1.3)
-      const gazeY = aim
-        ? aim.y * 2.4
-        : 1.6 * Math.sin(clock * 0.53 + 0.7)
+      const gazeY = aim ? aim.y * 2.4 : 1.6 * Math.sin(clock * 0.53 + 0.7)
 
       // A blink is a half-sine on the eye's height, so it closes and opens
       // with weight instead of stepping between two frames.
@@ -104,8 +87,7 @@ export default function Bloub({
       }
 
       // Concentrating has a pulse to it; everything else sits still.
-      const bob =
-        still ? 0 : Math.sin(clock * 4.2) * (thinking.current ? 0.9 : 0.25)
+      const bob = still ? 0 : Math.sin(clock * 4.2) * (thinking.current ? 0.9 : 0.25)
 
       root.current?.setAttribute(
         'transform',
@@ -128,10 +110,7 @@ export default function Bloub({
         'transform',
         `translate(${(50 + pose.spread).toFixed(2)} ${(50 + pose.lift).toFixed(2)}) ${lean}`,
       )
-      eyes.current?.setAttribute(
-        'transform',
-        `translate(${gazeX.toFixed(2)} ${gazeY.toFixed(2)})`,
-      )
+      eyes.current?.setAttribute('transform', `translate(${gazeX.toFixed(2)} ${gazeY.toFixed(2)})`)
     }
 
     const tick = (now: number): void => {

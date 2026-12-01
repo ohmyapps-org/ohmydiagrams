@@ -7,13 +7,7 @@ import {
   type UmlNode,
 } from '../types/uml'
 import { buildIndex, edgesInCycles, edgesOfKind, type GraphIndex } from './graph'
-import {
-  fail,
-  pass,
-  waiting,
-  type ValidationItem,
-  type ValidationReport,
-} from './validation'
+import { fail, pass, waiting, type ValidationItem, type ValidationReport } from './validation'
 
 interface RuleContext {
   nodes: readonly UmlNode[]
@@ -168,21 +162,13 @@ function ruleClassRelationEndpoints(ctx: RuleContext): ValidationItem {
       const source = ctx.index.nodeById.get(edge.source)
       const target = ctx.index.nodeById.get(edge.target)
       if (!source || !target) continue
-      if (
-        !isClassifierKind(nodeKindOf(source)) ||
-        !isClassifierKind(nodeKindOf(target))
-      ) {
+      if (!isClassifierKind(nodeKindOf(source)) || !isClassifierKind(nodeKindOf(target))) {
         offenders.push(edge)
       }
     }
   }
   return offenders.length === 0
-    ? pass(
-        6,
-        id,
-        title,
-        'Asociación, herencia y el resto unen clases, interfaces o enumeraciones.',
-      )
+    ? pass(6, id, title, 'Asociación, herencia y el resto unen clases, interfaces o enumeraciones.')
     : fail(
         6,
         id,
@@ -203,12 +189,7 @@ function ruleGeneralizationTypes(ctx: RuleContext): ValidationItem {
     return nodeKindOf(source) !== nodeKindOf(target)
   })
   return offenders.length === 0
-    ? pass(
-        7,
-        id,
-        title,
-        'Clase con clase, interfaz con interfaz, enumeración con enumeración.',
-      )
+    ? pass(7, id, title, 'Clase con clase, interfaz con interfaz, enumeración con enumeración.')
     : fail(
         7,
         id,
@@ -320,16 +301,9 @@ function ruleNotesLinked(ctx: RuleContext): ValidationItem {
   const id = 'notes-linked'
   const title = 'Las notas están enlazadas'
   const notes = ctx.index.nodesOfKind('note')
-  const floating = notes.filter(
-    (node) => (ctx.index.incident.get(node.id) ?? []).length === 0,
-  )
+  const floating = notes.filter((node) => (ctx.index.incident.get(node.id) ?? []).length === 0)
   return floating.length === 0
-    ? pass(
-        12,
-        id,
-        title,
-        notes.length === 0 ? 'No hay notas sueltas.' : 'Cada nota anota algo.',
-      )
+    ? pass(12, id, title, notes.length === 0 ? 'No hay notas sueltas.' : 'Cada nota anota algo.')
     : fail(
         12,
         id,

@@ -32,9 +32,7 @@ test('text that is no diagram at all is reported as unsupported', async () => {
 })
 
 test('diagram text is escaped in the drawing', async () => {
-  const result = await renderMermaid(
-    'flowchart LR\n  A["<script>alert(1)</script>"] --> B',
-  )
+  const result = await renderMermaid('flowchart LR\n  A["<script>alert(1)</script>"] --> B')
   expect(result.ok).toBe(true)
   if (result.ok) expect(result.svg).not.toContain('<script')
 })

@@ -85,8 +85,8 @@ function DocumentProperties() {
         />
       </Field>
       <p className="mt-1 text-[11.5px] leading-relaxed text-faint">
-        {nodes.length} elemento(s) y {edges.length} relación(es). Seleccioná algo
-        en el lienzo para editar sus propiedades.
+        {nodes.length} elemento(s) y {edges.length} relación(es). Seleccioná algo en el lienzo para
+        editar sus propiedades.
       </p>
     </div>
   )
@@ -102,9 +102,7 @@ function NodeProperties({ id }: { id: string }) {
 
   return (
     <div className="p-3.5">
-      <h3 className="mb-2.5 text-[12.5px] font-semibold text-ink">
-        {NODE_SPECS[kind].title}
-      </h3>
+      <h3 className="mb-2.5 text-[12.5px] font-semibold text-ink">{NODE_SPECS[kind].title}</h3>
 
       <Field label="Nombre">
         <input
@@ -123,9 +121,7 @@ function NodeProperties({ id }: { id: string }) {
                 updateNodeData(id, { attributes: event.target.value.split('\n') })
               }
               rows={4}
-              placeholder={
-                kind === 'enumeration' ? 'Pendiente\nPagado' : '-nombre: String'
-              }
+              placeholder={kind === 'enumeration' ? 'Pendiente\nPagado' : '-nombre: String'}
               className={`${inputClass} resize-y font-mono text-[12px]`}
             />
           </Field>
@@ -146,9 +142,7 @@ function NodeProperties({ id }: { id: string }) {
       <Field label="Tipo de elemento">
         <select
           value={kind}
-          onChange={(event) =>
-            updateNodeKind(id, event.target.value as UmlNodeKind)
-          }
+          onChange={(event) => updateNodeKind(id, event.target.value as UmlNodeKind)}
           className={inputClass}
         >
           {NODE_KINDS.map((option) => (
@@ -165,9 +159,7 @@ function NodeProperties({ id }: { id: string }) {
           min={8}
           max={48}
           value={node.data.fontSize}
-          onChange={(event) =>
-            updateNodeData(id, { fontSize: Number(event.target.value) || 14 })
-          }
+          onChange={(event) => updateNodeData(id, { fontSize: Number(event.target.value) || 14 })}
           className={inputClass}
         />
       </Field>
@@ -175,9 +167,7 @@ function NodeProperties({ id }: { id: string }) {
       <Field label="Estilo de línea">
         <select
           value={node.data.lineStyle}
-          onChange={(event) =>
-            updateNodeData(id, { lineStyle: event.target.value as LineStyle })
-          }
+          onChange={(event) => updateNodeData(id, { lineStyle: event.target.value as LineStyle })}
           className={inputClass}
         >
           <option value="solid">Sólida</option>
@@ -220,9 +210,7 @@ function EdgeProperties({ id }: { id: string }) {
       <Field label="Tipo de relación">
         <select
           value={kind}
-          onChange={(event) =>
-            updateEdgeKind(id, event.target.value as UmlEdgeKind)
-          }
+          onChange={(event) => updateEdgeKind(id, event.target.value as UmlEdgeKind)}
           className={inputClass}
         >
           {EDGE_KINDS.map((option) => (
@@ -248,9 +236,7 @@ function EdgeProperties({ id }: { id: string }) {
           min={8}
           max={32}
           value={edge.data.fontSize}
-          onChange={(event) =>
-            updateEdgeData(id, { fontSize: Number(event.target.value) || 12 })
-          }
+          onChange={(event) => updateEdgeData(id, { fontSize: Number(event.target.value) || 12 })}
           className={inputClass}
         />
       </Field>
@@ -274,8 +260,7 @@ function EdgeProperties({ id }: { id: string }) {
       </div>
 
       <p className="mt-2.5 text-[11.5px] leading-relaxed text-faint">
-        Doble clic sobre la línea agrega un punto de quiebre; doble clic sobre un
-        punto lo elimina.
+        Doble clic sobre la línea agrega un punto de quiebre; doble clic sobre un punto lo elimina.
       </p>
     </div>
   )
@@ -284,14 +269,10 @@ function EdgeProperties({ id }: { id: string }) {
 export default function PropertiesPanel() {
   // useShallow: these selectors build fresh arrays on every store change.
   const selectedNodes = useDocument(
-    useShallow((state) =>
-      state.nodes.filter((node) => node.selected).map((node) => node.id),
-    ),
+    useShallow((state) => state.nodes.filter((node) => node.selected).map((node) => node.id)),
   )
   const selectedEdges = useDocument(
-    useShallow((state) =>
-      state.edges.filter((edge) => edge.selected).map((edge) => edge.id),
-    ),
+    useShallow((state) => state.edges.filter((edge) => edge.selected).map((edge) => edge.id)),
   )
 
   const total = selectedNodes.length + selectedEdges.length
@@ -305,17 +286,13 @@ export default function PropertiesPanel() {
           {total} elementos seleccionados
         </h3>
         <p className="text-[11.5px] leading-relaxed text-muted">
-          Usá las herramientas de alineación de la barra superior, o seleccioná
-          un solo elemento para editar sus propiedades.
+          Usá las herramientas de alineación de la barra superior, o seleccioná un solo elemento
+          para editar sus propiedades.
         </p>
       </div>
     )
   }
 
   const nodeId = selectedNodes[0]
-  return nodeId ? (
-    <NodeProperties id={nodeId} />
-  ) : (
-    <EdgeProperties id={selectedEdges[0]!} />
-  )
+  return nodeId ? <NodeProperties id={nodeId} /> : <EdgeProperties id={selectedEdges[0]!} />
 }

@@ -79,14 +79,9 @@ export interface ChatRequest {
 }
 
 /** One non-streaming chat completion. Never throws; failures come back as values. */
-export async function chat(
-  config: LlmConfig,
-  request: ChatRequest,
-): Promise<Result<string>> {
+export async function chat(config: LlmConfig, request: ChatRequest): Promise<Result<string>> {
   const timeout = AbortSignal.timeout(request.timeoutMs ?? DEFAULT_TIMEOUT_MS)
-  const signal = request.signal
-    ? AbortSignal.any([request.signal, timeout])
-    : timeout
+  const signal = request.signal ? AbortSignal.any([request.signal, timeout]) : timeout
 
   let response: Response
   try {

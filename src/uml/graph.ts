@@ -16,10 +16,7 @@ export interface GraphIndex {
   nodesOfKind: (kind: UmlNodeKind) => UmlNode[]
 }
 
-export function buildIndex(
-  nodes: readonly UmlNode[],
-  edges: readonly UmlEdge[],
-): GraphIndex {
+export function buildIndex(nodes: readonly UmlNode[], edges: readonly UmlEdge[]): GraphIndex {
   const nodeById = new Map(nodes.map((n) => [n.id, n]))
   const byKind = new Map<UmlEdgeKind, UmlEdge[]>()
   const incident = new Map<string, UmlEdge[]>()
@@ -195,9 +192,8 @@ export function reachableUseCasesFromActors(index: GraphIndex): Set<string> {
 
 /** Number of association edges connecting `nodeId` to an actor or use case. */
 export function associationDegree(index: GraphIndex, nodeId: string): number {
-  return (index.incident.get(nodeId) ?? []).filter(
-    (edge) => edgeKindOf(edge) === 'association',
-  ).length
+  return (index.incident.get(nodeId) ?? []).filter((edge) => edgeKindOf(edge) === 'association')
+    .length
 }
 
 /** True when the node participates in at least one association, directly or by inheritance. */
@@ -211,11 +207,7 @@ export function hasPurpose(index: GraphIndex, nodeId: string): boolean {
     const current = queue.pop()!
     for (const edge of generalizations) {
       const next =
-        edge.source === current
-          ? edge.target
-          : edge.target === current
-            ? edge.source
-            : null
+        edge.source === current ? edge.target : edge.target === current ? edge.source : null
       if (next === null || visited.has(next)) continue
       visited.add(next)
       if (associationDegree(index, next) > 0) return true

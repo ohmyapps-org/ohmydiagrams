@@ -34,10 +34,7 @@ export default function MenuShell({ x, y, width, onClose, children, anchorRef }:
     if (!element) return
     const box = element.getBoundingClientRect()
     setPosition({
-      left: Math.max(
-        VIEWPORT_MARGIN,
-        Math.min(x, window.innerWidth - box.width - VIEWPORT_MARGIN),
-      ),
+      left: Math.max(VIEWPORT_MARGIN, Math.min(x, window.innerWidth - box.width - VIEWPORT_MARGIN)),
       top: Math.max(
         VIEWPORT_MARGIN,
         Math.min(y, window.innerHeight - box.height - VIEWPORT_MARGIN),

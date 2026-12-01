@@ -1,6 +1,6 @@
 name: Propuesta de mejora
 description: Una función nueva o un cambio en una que ya está.
-labels: ["enhancement"]
+labels: ['enhancement']
 body:
   - type: markdown
     attributes:

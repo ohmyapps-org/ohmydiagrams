@@ -44,14 +44,14 @@ OHMYDIAGRAMS_OWNER_TOKEN='una frase larga' bun mcp/server.ts
 Con esa variable, el mismo proceso empieza a atender HTTP en el puerto del
 puente:
 
-| Ruta | Qué es |
-| --- | --- |
-| `/mcp` | El servidor MCP, transporte Streamable HTTP, un `McpServer` por sesión |
-| `/.well-known/oauth-authorization-server` | Descubrimiento del AS (RFC 8414) |
-| `/.well-known/oauth-protected-resource[/mcp]` | Descubrimiento del recurso (RFC 9728) |
-| `/register` | Registro dinámico de clientes (RFC 7591) |
-| `/authorize` | Página de consentimiento: pide la frase de paso |
-| `/token` | Código de autorización con PKCE y refresh rotativo |
+| Ruta                                          | Qué es                                                                 |
+| --------------------------------------------- | ---------------------------------------------------------------------- |
+| `/mcp`                                        | El servidor MCP, transporte Streamable HTTP, un `McpServer` por sesión |
+| `/.well-known/oauth-authorization-server`     | Descubrimiento del AS (RFC 8414)                                       |
+| `/.well-known/oauth-protected-resource[/mcp]` | Descubrimiento del recurso (RFC 9728)                                  |
+| `/register`                                   | Registro dinámico de clientes (RFC 7591)                               |
+| `/authorize`                                  | Página de consentimiento: pide la frase de paso                        |
+| `/token`                                      | Código de autorización con PKCE y refresh rotativo                     |
 
 Poné esto detrás de HTTPS (las plataformas no aceptan otra cosa) y en la app
 pegá `https://<tu-dominio>/mcp`. El diálogo "Conectar tu plataforma de IA" te da
@@ -61,7 +61,7 @@ Tres cosas que conviene tener claras:
 
 - **Sin `OHMYDIAGRAMS_OWNER_TOKEN` no existe nada de esto.** El servidor arranca
   igual que siempre, con stdio y el WebSocket de loopback, y `/mcp` responde 404.
-- **No hay cuentas.** La frase de paso *es* la autorización, y se tipea en la
+- **No hay cuentas.** La frase de paso _es_ la autorización, y se tipea en la
   página de consentimiento de este servidor, nunca dentro de la app.
 - **El estado es en memoria**, igual que el resto de `mcp/`: un reinicio borra
   los clientes registrados y todos los tokens, y hay que volver a autorizar.
@@ -88,5 +88,5 @@ Tres cosas que conviene tener claras:
 | `clear_diagram`   | Vacía el lienzo (deshacible con ⌘Z)                                                    |
 
 Las relaciones inválidas no se crean: `add_edge` devuelve el mismo texto que ve
-una persona al intentar el arrastre, por ejemplo *"Una asociación no une dos
-casos de uso. Usá «include», «extend» o Generalización."*
+una persona al intentar el arrastre, por ejemplo _"Una asociación no une dos
+casos de uso. Usá «include», «extend» o Generalización."_

@@ -141,8 +141,7 @@ export const DIAGRAM_TYPES: Record<DiagramKind, DiagramType> = {
   useCase: {
     kind: 'useCase',
     title: 'Casos de uso',
-    description:
-      'UML 2.5 con la checklist en vivo: actores, casos de uso y límite del sistema.',
+    description: 'UML 2.5 con la checklist en vivo: actores, casos de uso y límite del sistema.',
     icon: Users,
     ready: true,
     emptyHint:
@@ -226,9 +225,7 @@ export const DIAGRAM_TYPES: Record<DiagramKind, DiagramType> = {
   },
 }
 
-export const DIAGRAM_LIST: readonly DiagramType[] = DIAGRAM_KINDS.map(
-  (kind) => DIAGRAM_TYPES[kind],
-)
+export const DIAGRAM_LIST: readonly DiagramType[] = DIAGRAM_KINDS.map((kind) => DIAGRAM_TYPES[kind])
 
 export function diagramType(kind: DiagramKind): DiagramType {
   return DIAGRAM_TYPES[kind]

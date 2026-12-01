@@ -69,9 +69,7 @@ export function coerceDocument(parsed: unknown): UmlDocument {
     meta: {
       title: typeof candidate.meta?.title === 'string' ? candidate.meta.title : '',
       description:
-        typeof candidate.meta?.description === 'string'
-          ? candidate.meta.description
-          : '',
+        typeof candidate.meta?.description === 'string' ? candidate.meta.description : '',
     },
     ...(candidate.kind === 'text' && typeof candidate.source === 'string'
       ? { source: candidate.source.slice(0, MAX_SOURCE_CHARS) }

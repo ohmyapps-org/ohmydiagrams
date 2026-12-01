@@ -31,13 +31,7 @@ export default function ActorNode({ id, data, selected }: NodeProps<UmlNode>) {
         style={{ minHeight: 0 }}
         aria-hidden
       >
-        <g
-          fill="none"
-          stroke={stroke}
-          strokeWidth={3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
+        <g fill="none" stroke={stroke} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
           <circle cx="30" cy="13" r="11" />
           <path d="M30 24 L30 52" />
           <path d="M9 34 L51 34" />

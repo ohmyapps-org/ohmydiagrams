@@ -18,11 +18,7 @@ const bridge = `http://127.0.0.1:${process.env.OHMYDIAGRAMS_BRIDGE_PORT ?? 7823}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-    babel({ presets: [reactCompilerPreset()] }),
-  ],
+  plugins: [react(), tailwindcss(), babel({ presets: [reactCompilerPreset()] })],
   // pdf.js loads its worker with `type: 'module'`, so the chunk Vite emits for
   // it has to be an ES module rather than Vite's default IIFE bundle.
   worker: { format: 'es' },

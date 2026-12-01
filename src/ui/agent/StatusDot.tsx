@@ -21,9 +21,7 @@ export default function StatusDot({ mood, size = 8, className = '' }: Props) {
       style={{
         width: size,
         height: size,
-        background: `linear-gradient(to bottom, ${rgb(MOODS[mood].from)}, ${rgb(
-          MOODS[mood].to,
-        )})`,
+        background: `linear-gradient(to bottom, ${rgb(MOODS[mood].from)}, ${rgb(MOODS[mood].to)})`,
       }}
     />
   )

@@ -19,18 +19,61 @@ const MODALS: readonly RegExp[] = [
 
 /** Verbs that only enable the real action: "debe permitir registrar ventas". */
 const ENABLERS = new Set([
-  'permitir', 'permitirle', 'poder', 'poderse', 'be', 'able', 'to', 'allow', 'let', 'enable',
+  'permitir',
+  'permitirle',
+  'poder',
+  'poderse',
+  'be',
+  'able',
+  'to',
+  'allow',
+  'let',
+  'enable',
 ])
 
 const ARTICLES = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'the', 'a', 'an'])
 
 /** What follows these is a condition or a complement, not the verb's object. */
 const BREAKERS = new Set([
-  'y', 'o', 'u', 'e', 'de', 'del', 'al', 'en', 'con', 'sin', 'por', 'para',
-  'desde', 'hasta', 'sobre', 'segun', 'según', 'mediante', 'cuando', 'si',
-  'antes', 'despues', 'después', 'que',
-  'and', 'or', 'of', 'in', 'on', 'with', 'without', 'for', 'from', 'to',
-  'when', 'if', 'before', 'after', 'that',
+  'y',
+  'o',
+  'u',
+  'e',
+  'de',
+  'del',
+  'al',
+  'en',
+  'con',
+  'sin',
+  'por',
+  'para',
+  'desde',
+  'hasta',
+  'sobre',
+  'segun',
+  'según',
+  'mediante',
+  'cuando',
+  'si',
+  'antes',
+  'despues',
+  'después',
+  'que',
+  'and',
+  'or',
+  'of',
+  'in',
+  'on',
+  'with',
+  'without',
+  'for',
+  'from',
+  'to',
+  'when',
+  'if',
+  'before',
+  'after',
+  'that',
 ])
 
 const MAX_OBJECT_WORDS = 3

@@ -173,11 +173,7 @@ function mixRgb(
   b: readonly [number, number, number],
   k: number,
 ): [number, number, number] {
-  return [
-    a[0] + (b[0] - a[0]) * k,
-    a[1] + (b[1] - a[1]) * k,
-    a[2] + (b[2] - a[2]) * k,
-  ]
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]
 }
 
 export function rgb(colour: readonly [number, number, number]): string {

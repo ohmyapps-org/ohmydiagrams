@@ -13,10 +13,7 @@ function stem(): string {
 
 export function exportJson(): void {
   const doc = useDocument.getState().toDocument()
-  downloadBlob(
-    new Blob([serializeDocument(doc)], { type: 'application/json' }),
-    `${stem()}.json`,
-  )
+  downloadBlob(new Blob([serializeDocument(doc)], { type: 'application/json' }), `${stem()}.json`)
   toast.success('Diagrama guardado como JSON.')
 }
 
@@ -24,9 +21,7 @@ export function exportJson(): void {
 async function drawnText(): Promise<string | null> {
   const result = await renderMermaid(useDocument.getState().source)
   if (result.ok) return result.svg
-  toast.error(
-    result.code === 'empty' ? 'El diagrama está vacío.' : describeFailure(result),
-  )
+  toast.error(result.code === 'empty' ? 'El diagrama está vacío.' : describeFailure(result))
   return null
 }
 
@@ -68,10 +63,7 @@ export function exportSvg(): void {
     toast.error('El diagrama está vacío.')
     return
   }
-  downloadBlob(
-    new Blob([documentToSvg(doc)], { type: 'image/svg+xml' }),
-    `${stem()}.svg`,
-  )
+  downloadBlob(new Blob([documentToSvg(doc)], { type: 'image/svg+xml' }), `${stem()}.svg`)
   toast.success('SVG exportado.')
 }
 

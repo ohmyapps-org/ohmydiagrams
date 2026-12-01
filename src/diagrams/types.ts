@@ -1,12 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import type { DiagramKind } from '../types/document'
-import type {
-  DocumentMeta,
-  UmlEdge,
-  UmlEdgeKind,
-  UmlNode,
-  UmlNodeKind,
-} from '../types/uml'
+import type { DocumentMeta, UmlEdge, UmlEdgeKind, UmlNode, UmlNodeKind } from '../types/uml'
 import type { GuideStep } from '../uml/guide'
 import type { ValidationReport } from '../uml/validation'
 

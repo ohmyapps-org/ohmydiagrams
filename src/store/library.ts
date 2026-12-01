@@ -56,8 +56,7 @@ function readIndex(): Index {
         )
       : []
     const activeId =
-      typeof parsed.activeId === 'string' &&
-      entries.some((entry) => entry.id === parsed.activeId)
+      typeof parsed.activeId === 'string' && entries.some((entry) => entry.id === parsed.activeId)
         ? parsed.activeId
         : null
     return { entries, specs, activeId }
@@ -268,9 +267,7 @@ export const useLibrary = create<LibraryState>((set, get) => {
         get().addSpec(file.name, await readRequirementsFile(file))
         toast.success(`"${file.name}" guardado en tus requisitos.`)
       } catch (error) {
-        toast.error(
-          error instanceof Error ? error.message : 'No se pudo leer el archivo.',
-        )
+        toast.error(error instanceof Error ? error.message : 'No se pudo leer el archivo.')
       } finally {
         set({ importingSpec: false })
       }
@@ -311,9 +308,7 @@ function saveActive(): void {
           updatedAt: Date.now(),
           nodeCount: stored.doc.nodes.length,
           edgeCount: stored.doc.edges.length,
-          ...(stored.doc.kind === 'text'
-            ? { lineCount: countLines(stored.doc.source) }
-            : {}),
+          ...(stored.doc.kind === 'text' ? { lineCount: countLines(stored.doc.source) } : {}),
         }
       : entry,
   )

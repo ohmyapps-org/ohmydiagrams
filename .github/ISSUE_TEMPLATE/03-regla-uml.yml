@@ -1,6 +1,6 @@
 name: Una regla de validación se equivoca
 description: La checklist marca algo que está bien, deja pasar algo que está mal, o lo explica de forma confusa.
-labels: ["bug"]
+labels: ['bug']
 body:
   - type: markdown
     attributes:
@@ -14,7 +14,7 @@ body:
     attributes:
       label: Qué regla
       description: El texto que muestra la checklist, o su número.
-      placeholder: "Regla 14: la generalización entre actores va del específico al general"
+      placeholder: 'Regla 14: la generalización entre actores va del específico al general'
     validations:
       required: true
 

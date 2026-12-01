@@ -72,9 +72,7 @@ function ConnectorButton({ entry }: { entry: PaletteConnector }) {
       title={CONNECTION_HINTS[entry.kind]}
       onClick={() => setUi({ pendingEdgeKind: entry.kind })}
       className={`flex w-full items-center gap-2.5 rounded-control px-2.5 py-2 text-left text-[13px] transition ${
-        active
-          ? 'bg-accent-soft font-medium text-accent'
-          : 'text-ink hover:bg-accent-soft'
+        active ? 'bg-accent-soft font-medium text-accent' : 'text-ink hover:bg-accent-soft'
       }`}
     >
       <span className={active ? 'text-accent' : 'text-faint'}>
@@ -86,10 +84,7 @@ function ConnectorButton({ entry }: { entry: PaletteConnector }) {
 }
 
 /** Keeps only what matches the search box, dropping groups left empty. */
-function filterGroups(
-  groups: readonly PaletteGroup[],
-  filter: string,
-): PaletteGroup[] {
+function filterGroups(groups: readonly PaletteGroup[], filter: string): PaletteGroup[] {
   if (!filter) return [...groups]
   return groups
     .map((group) => ({
@@ -101,10 +96,7 @@ function filterGroups(
         normalizeName(EDGE_SPECS[entry.kind].title).includes(filter),
       ),
     }))
-    .filter(
-      (group) =>
-        (group.shapes?.length ?? 0) > 0 || (group.connectors?.length ?? 0) > 0,
-    )
+    .filter((group) => (group.shapes?.length ?? 0) > 0 || (group.connectors?.length ?? 0) > 0)
 }
 
 export default function Palette() {
@@ -113,10 +105,7 @@ export default function Palette() {
   const pendingEdgeKind = useDocument((state) => state.ui.pendingEdgeKind)
 
   const filter = normalizeName(query)
-  const groups = useMemo(
-    () => filterGroups(diagramType(kind).palette, filter),
-    [kind, filter],
-  )
+  const groups = useMemo(() => filterGroups(diagramType(kind).palette, filter), [kind, filter])
 
   return (
     <aside className="glass flex h-full w-60 shrink-0 flex-col rounded-panel">
@@ -157,9 +146,7 @@ export default function Palette() {
       </div>
 
       <div className="border-t border-line px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
-        <span className="font-medium text-ink">
-          {EDGE_SPECS[pendingEdgeKind].title}
-        </span>
+        <span className="font-medium text-ink">{EDGE_SPECS[pendingEdgeKind].title}</span>
         <br />
         {CONNECTION_HINTS[pendingEdgeKind]}
       </div>

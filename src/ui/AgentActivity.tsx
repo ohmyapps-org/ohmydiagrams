@@ -59,9 +59,7 @@ export default function AgentActivity() {
       >
         <Bloub size={26} mood={mood} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[12px] font-medium text-ink">
-            {headline}
-          </span>
+          <span className="block truncate text-[12px] font-medium text-ink">{headline}</span>
           <span className="block text-[10.5px] text-faint">
             {status === 'connecting' ? 'Conectando' : 'Agente MCP'}
           </span>
@@ -81,12 +79,8 @@ export default function AgentActivity() {
                   event.status === 'error' ? 'bg-danger' : 'bg-ok'
                 }`}
               />
-              <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink">
-                {event.label}
-              </span>
-              <span className="shrink-0 text-[10.5px] text-faint">
-                {secondsAgo(event.at)}
-              </span>
+              <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink">{event.label}</span>
+              <span className="shrink-0 text-[10.5px] text-faint">{secondsAgo(event.at)}</span>
             </li>
           ))}
         </ul>

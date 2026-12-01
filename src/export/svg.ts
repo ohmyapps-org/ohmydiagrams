@@ -125,8 +125,7 @@ function textBlock(text: string, options: TextBlockOptions): string {
   const lineHeight = fontSize * LINE_HEIGHT
   const blockHeight = lines.length * lineHeight
   // Centre the block, then drop to the first line's alphabetic baseline.
-  const first =
-    (baseline === 'middle' ? y - blockHeight / 2 : y) + fontSize * 0.82
+  const first = (baseline === 'middle' ? y - blockHeight / 2 : y) + fontSize * 0.82
 
   const spans = lines
     .map(
@@ -411,9 +410,7 @@ function renderEdge(edge: UmlEdge, nodeById: Map<string, UmlNode>): string {
       : buildEdgeGeometry(source, target, edge.data?.waypoints ?? [])
 
   const markerEnd =
-    spec.marker === 'none'
-      ? ''
-      : ` marker-end="url(#${markerId(spec.marker, 'default')})"`
+    spec.marker === 'none' ? '' : ` marker-end="url(#${markerId(spec.marker, 'default')})"`
   const markerStart =
     spec.startMarker === 'none'
       ? ''
@@ -477,15 +474,8 @@ function contentBounds(doc: UmlDocument): Rect {
   )
 }
 
-export function documentToSvg(
-  doc: UmlDocument,
-  options: SvgExportOptions = {},
-): string {
-  const {
-    padding = 32,
-    background = PALETTE.background,
-    includeCaption = true,
-  } = options
+export function documentToSvg(doc: UmlDocument, options: SvgExportOptions = {}): string {
+  const { padding = 32, background = PALETTE.background, includeCaption = true } = options
 
   const title = doc.meta.title.trim()
   const description = doc.meta.description.trim()
@@ -496,9 +486,7 @@ export function documentToSvg(
   const descriptionSize = 12.5
   const captionWidth = Math.max(content.width - padding, 240)
 
-  const descriptionLines = description
-    ? wrapText(description, captionWidth, descriptionSize)
-    : []
+  const descriptionLines = description ? wrapText(description, captionWidth, descriptionSize) : []
   const captionHeight = showCaption
     ? (title ? titleSize * LINE_HEIGHT : 0) +
       descriptionLines.length * descriptionSize * LINE_HEIGHT +

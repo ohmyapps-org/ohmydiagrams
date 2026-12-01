@@ -167,12 +167,11 @@ export default function Canvas({ onOpenGuide }: Props) {
   }, [])
 
   const openMenu = useCallback(
-    (kind: 'node' | 'edge') =>
-      (event: React.MouseEvent, element: { id: string }) => {
-        event.preventDefault()
-        setQuickMenu(null)
-        setMenu({ x: event.clientX, y: event.clientY, kind, id: element.id })
-      },
+    (kind: 'node' | 'edge') => (event: React.MouseEvent, element: { id: string }) => {
+      event.preventDefault()
+      setQuickMenu(null)
+      setMenu({ x: event.clientX, y: event.clientY, kind, id: element.id })
+    },
     [],
   )
 
@@ -182,8 +181,7 @@ export default function Canvas({ onOpenGuide }: Props) {
   }, [])
 
   const onPointerDown = useCallback((event: React.PointerEvent) => {
-    rightPress.current =
-      event.button === 2 ? { x: event.clientX, y: event.clientY } : null
+    rightPress.current = event.button === 2 ? { x: event.clientX, y: event.clientY } : null
   }, [])
 
   /**
@@ -197,10 +195,7 @@ export default function Canvas({ onOpenGuide }: Props) {
         return
       }
       const press = rightPress.current
-      if (
-        press &&
-        Math.hypot(event.clientX - press.x, event.clientY - press.y) > PAN_SLOP_PX
-      ) {
+      if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > PAN_SLOP_PX) {
         return
       }
       event.preventDefault()

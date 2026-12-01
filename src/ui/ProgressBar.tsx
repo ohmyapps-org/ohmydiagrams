@@ -21,9 +21,7 @@ export default function ProgressBar({
         <span className="text-[12px] text-muted">
           {passed} de {total} {unit}
         </span>
-        {complete && (
-          <span className="text-[12px] font-medium text-ok">{doneLabel}</span>
-        )}
+        {complete && <span className="text-[12px] font-medium text-ok">{doneLabel}</span>}
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-line">
         <div

@@ -76,9 +76,7 @@ function DiagramCard({ entry }: { entry: LibraryEntry }) {
         className="flex min-w-0 flex-1 flex-col items-start gap-1.5 p-4 text-left"
       >
         <KindBadge type={type} />
-        <span className="w-full truncate text-[13.5px] font-semibold text-ink">
-          {title}
-        </span>
+        <span className="w-full truncate text-[13.5px] font-semibold text-ink">{title}</span>
         <span className="text-[11.5px] text-muted">
           {entry.kind === 'text'
             ? `${entry.lineCount ?? 0} línea(s) de Mermaid`
@@ -172,9 +170,7 @@ function Section({
   return (
     <section className="mb-8">
       <div className="mb-2.5 flex items-center justify-between gap-3">
-        <h2 className="text-[12px] font-semibold uppercase tracking-wider text-faint">
-          {title}
-        </h2>
+        <h2 className="text-[12px] font-semibold uppercase tracking-wider text-faint">{title}</h2>
         {action}
       </div>
       {children}
@@ -198,9 +194,7 @@ export default function Home() {
       <div className="mx-auto w-full max-w-5xl px-6 py-8">
         <header className="mb-8 flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-lg font-semibold tracking-tight text-ink">
-              Oh My Diagrams
-            </h1>
+            <h1 className="text-lg font-semibold tracking-tight text-ink">Oh My Diagrams</h1>
             <p className="mt-0.5 text-[13px] text-muted">
               Tus diagramas y tus especificaciones, guardados en este navegador.
             </p>
@@ -257,8 +251,7 @@ export default function Home() {
         >
           {specs.length === 0 && !importingSpec ? (
             <p className="glass rounded-panel px-4 py-6 text-center text-[13px] text-muted">
-              Importá una especificación y queda acá, lista para leerla desde
-              cualquier diagrama.
+              Importá una especificación y queda acá, lista para leerla desde cualquier diagrama.
             </p>
           ) : (
             <ul className="glass rounded-panel p-1.5">
@@ -272,8 +265,7 @@ export default function Home() {
 
         <p className="flex items-center gap-1.5 text-[11.5px] text-faint">
           <Info size={12} />
-          Todo vive en este navegador. Exportá el JSON para llevarte un diagrama
-          a otra máquina.
+          Todo vive en este navegador. Exportá el JSON para llevarte un diagrama a otra máquina.
         </p>
       </div>
     </div>

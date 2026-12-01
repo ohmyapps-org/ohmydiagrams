@@ -1,10 +1,5 @@
 import { expect, test } from 'bun:test'
-import {
-  MAX_SOURCE_CHARS,
-  coerceDocument,
-  parseDocument,
-  serializeDocument,
-} from './json'
+import { MAX_SOURCE_CHARS, coerceDocument, parseDocument, serializeDocument } from './json'
 
 const NODE = {
   id: 'actor_1',

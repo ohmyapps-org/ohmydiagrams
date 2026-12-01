@@ -79,10 +79,7 @@ export class CanvasBridge {
     })
   }
 
-  call<M extends BridgeMethod>(
-    method: M,
-    params: BridgeParams<M>,
-  ): Promise<BridgeResult<M>> {
+  call<M extends BridgeMethod>(method: M, params: BridgeParams<M>): Promise<BridgeResult<M>> {
     const socket = this.socket
     if (!socket) return Promise.reject(new BridgeDisconnected())
 
@@ -114,7 +111,13 @@ export class CanvasBridge {
     }
     if (typeof payload !== 'object' || payload === null) return
 
-    const message = payload as { type?: string; id?: string; ok?: boolean; result?: unknown; error?: string }
+    const message = payload as {
+      type?: string
+      id?: string
+      ok?: boolean
+      result?: unknown
+      error?: string
+    }
     if (message.type !== 'response' || typeof message.id !== 'string') return
 
     const pending = this.pending.get(message.id)

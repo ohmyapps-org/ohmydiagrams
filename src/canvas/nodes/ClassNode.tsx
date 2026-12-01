@@ -100,9 +100,7 @@ export default function ClassNode({ id, data, selected, type }: NodeProps<UmlNod
         className="flex shrink-0 flex-col items-center justify-center px-2 py-1.5 text-center"
         onDoubleClick={() => setEditing(true)}
       >
-        {stereotype && (
-          <span className="text-[10px] leading-tight text-muted">«{stereotype}»</span>
-        )}
+        {stereotype && <span className="text-[10px] leading-tight text-muted">«{stereotype}»</span>}
         <EditableLabel
           value={data.label}
           onCommit={commitLabel}
@@ -113,26 +111,10 @@ export default function ClassNode({ id, data, selected, type }: NodeProps<UmlNod
           placeholder={NODE_SPECS[kind].defaultLabel}
         />
       </div>
-      <div
-        className="h-px w-full shrink-0"
-        style={{ background: stroke, opacity: 0.7 }}
-      />
-      <Compartment
-        nodeId={id}
-        field="attributes"
-        lines={data.attributes}
-        fontSize={memberSize}
-      />
-      <div
-        className="h-px w-full shrink-0"
-        style={{ background: stroke, opacity: 0.7 }}
-      />
-      <Compartment
-        nodeId={id}
-        field="operations"
-        lines={data.operations}
-        fontSize={memberSize}
-      />
+      <div className="h-px w-full shrink-0" style={{ background: stroke, opacity: 0.7 }} />
+      <Compartment nodeId={id} field="attributes" lines={data.attributes} fontSize={memberSize} />
+      <div className="h-px w-full shrink-0" style={{ background: stroke, opacity: 0.7 }} />
+      <Compartment nodeId={id} field="operations" lines={data.operations} fontSize={memberSize} />
       <ConnectHandles nodeId={id} />
     </div>
   )

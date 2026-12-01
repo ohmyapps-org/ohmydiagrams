@@ -8,12 +8,7 @@ import { useView } from '../store/view'
 function isTyping(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
   const tag = target.tagName
-  return (
-    tag === 'INPUT' ||
-    tag === 'TEXTAREA' ||
-    tag === 'SELECT' ||
-    target.isContentEditable
-  )
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable
 }
 
 export function useShortcuts(): void {
@@ -100,8 +95,7 @@ export function useShortcuts(): void {
         case 'F2': {
           event.preventDefault()
           const selected =
-            store.nodes.find((node) => node.selected) ??
-            store.edges.find((edge) => edge.selected)
+            store.nodes.find((node) => node.selected) ?? store.edges.find((edge) => edge.selected)
           if (selected) store.setUi({ editingId: selected.id })
           return
         }

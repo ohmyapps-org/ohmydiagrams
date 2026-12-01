@@ -114,7 +114,10 @@ function normalizeHeading(heading: string): string {
 function rowCells(line: string): string[] | null {
   const trimmed = line.trim()
   if (!trimmed.startsWith('|') || !trimmed.endsWith('|')) return null
-  const cells = trimmed.slice(1, -1).split('|').map((cell) => cell.trim())
+  const cells = trimmed
+    .slice(1, -1)
+    .split('|')
+    .map((cell) => cell.trim())
   // The `|---|---|` separator carries no data.
   if (cells.every((cell) => /^:?-{2,}:?$/.test(cell))) return null
   return cells
@@ -219,9 +222,7 @@ function readUseCasesByActor(
       if (!parsed || !parsed.name) continue
       const existing = useCases.get(parsed.code)
       if (existing) {
-        warnings.push(
-          `${parsed.code} aparece con dos actores: "${existing.actor}" y "${actor}".`,
-        )
+        warnings.push(`${parsed.code} aparece con dos actores: "${existing.actor}" y "${actor}".`)
         continue
       }
       useCases.set(parsed.code, { code: parsed.code, name: parsed.name, actor })

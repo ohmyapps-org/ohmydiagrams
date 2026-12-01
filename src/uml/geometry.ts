@@ -57,12 +57,7 @@ export function contains(outer: Rect, inner: Rect): boolean {
 
 /** True when the two rectangles share any area (touching edges do not count). */
 export function intersects(a: Rect, b: Rect): boolean {
-  return (
-    a.x < rectRight(b) &&
-    rectRight(a) > b.x &&
-    a.y < rectBottom(b) &&
-    rectBottom(a) > b.y
-  )
+  return a.x < rectRight(b) && rectRight(a) > b.x && a.y < rectBottom(b) && rectBottom(a) > b.y
 }
 
 export function boundsOf(rects: readonly Rect[]): Rect | null {
@@ -144,19 +139,14 @@ export interface EdgeGeometry {
 }
 
 function polylinePath(points: Point[]): string {
-  return points
-    .map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(2)},${p.y.toFixed(2)}`)
-    .join(' ')
+  return points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ')
 }
 
 function midpointAlong(points: Point[]): Point {
   const segments: number[] = []
   let total = 0
   for (let i = 1; i < points.length; i += 1) {
-    const len = Math.hypot(
-      points[i]!.x - points[i - 1]!.x,
-      points[i]!.y - points[i - 1]!.y,
-    )
+    const len = Math.hypot(points[i]!.x - points[i - 1]!.x, points[i]!.y - points[i - 1]!.y)
     segments.push(len)
     total += len
   }
@@ -217,9 +207,9 @@ export function buildSelfLoopGeometry(node: UmlNode): EdgeGeometry {
   const peak = { x: rectCenter(rect).x, y: rect.y - 52 }
   return {
     points: [left, peak, right],
-    path: `M${left.x.toFixed(2)},${left.y.toFixed(2)} Q${peak.x.toFixed(2)},${(
-      peak.y - 20
-    ).toFixed(2)} ${right.x.toFixed(2)},${right.y.toFixed(2)}`,
+    path: `M${left.x.toFixed(2)},${left.y.toFixed(2)} Q${peak.x.toFixed(2)},${(peak.y - 20).toFixed(
+      2,
+    )} ${right.x.toFixed(2)},${right.y.toFixed(2)}`,
     labelPoint: { x: peak.x, y: peak.y - 6 },
     source: left,
     target: right,
@@ -232,10 +222,7 @@ export function closestPointOnSegment(a: Point, b: Point, p: Point): Point {
   const aby = b.y - a.y
   const lengthSq = abx * abx + aby * aby
   if (lengthSq === 0) return a
-  const t = Math.max(
-    0,
-    Math.min(1, ((p.x - a.x) * abx + (p.y - a.y) * aby) / lengthSq),
-  )
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * abx + (p.y - a.y) * aby) / lengthSq))
   return { x: a.x + abx * t, y: a.y + aby * t }
 }
 
@@ -261,19 +248,10 @@ export function bendInsertIndex(points: readonly Point[], click: Point): number 
 /* Align & distribute                                                         */
 /* -------------------------------------------------------------------------- */
 
-export type AlignAxis =
-  | 'left'
-  | 'centerX'
-  | 'right'
-  | 'top'
-  | 'centerY'
-  | 'bottom'
+export type AlignAxis = 'left' | 'centerX' | 'right' | 'top' | 'centerY' | 'bottom'
 
 /** New positions keyed by node id. Nodes not in the selection are untouched. */
-export function alignPositions(
-  nodes: readonly UmlNode[],
-  axis: AlignAxis,
-): Map<string, Point> {
+export function alignPositions(nodes: readonly UmlNode[], axis: AlignAxis): Map<string, Point> {
   const result = new Map<string, Point>()
   const rects = nodes.map(nodeRect)
   const bounds = boundsOf(rects)
@@ -317,9 +295,7 @@ export function distributePositions(
 
   const entries = nodes
     .map((node) => ({ node, rect: nodeRect(node) }))
-    .sort((a, b) =>
-      axis === 'horizontal' ? a.rect.x - b.rect.x : a.rect.y - b.rect.y,
-    )
+    .sort((a, b) => (axis === 'horizontal' ? a.rect.x - b.rect.x : a.rect.y - b.rect.y))
 
   const first = entries[0]!
   const last = entries[entries.length - 1]!

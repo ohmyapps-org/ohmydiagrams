@@ -1,9 +1,4 @@
-import {
-  EdgeLabelRenderer,
-  useInternalNode,
-  useReactFlow,
-  type EdgeProps,
-} from '@xyflow/react'
+import { EdgeLabelRenderer, useInternalNode, useReactFlow, type EdgeProps } from '@xyflow/react'
 import { useCallback, useMemo, useState } from 'react'
 import { useDocument } from '../../store/document'
 import type { UmlEdge as UmlEdgeType, UmlNode } from '../../types/uml'
@@ -53,9 +48,7 @@ export default function UmlEdge({ id, source, target, data, selected }: EdgeProp
     // because every node in this canvas is a UmlNode.
     const from = sourceNode as unknown as UmlNode
     const to = targetNode as unknown as UmlNode
-    return source === target
-      ? buildSelfLoopGeometry(from)
-      : buildEdgeGeometry(from, to, waypoints)
+    return source === target ? buildSelfLoopGeometry(from) : buildEdgeGeometry(from, to, waypoints)
   }, [sourceNode, targetNode, source, target, waypoints])
 
   const toFlow = useCallback(
@@ -78,9 +71,7 @@ export default function UmlEdge({ id, source, target, data, selected }: EdgeProp
         point,
       )
       const next = [...waypoints]
-      next.splice(index, 0, snapToGrid
-        ? { x: snap(anchored.x), y: snap(anchored.y) }
-        : anchored)
+      next.splice(index, 0, snapToGrid ? { x: snap(anchored.x), y: snap(anchored.y) } : anchored)
       beginTransaction()
       setEdgeWaypoints(id, next)
       endTransaction()
@@ -130,7 +121,10 @@ export default function UmlEdge({ id, source, target, data, selected }: EdgeProp
     (index: number) => (event: React.MouseEvent) => {
       event.stopPropagation()
       beginTransaction()
-      setEdgeWaypoints(id, waypoints.filter((_, i) => i !== index))
+      setEdgeWaypoints(
+        id,
+        waypoints.filter((_, i) => i !== index),
+      )
       endTransaction()
     },
     [beginTransaction, setEdgeWaypoints, id, waypoints, endTransaction],

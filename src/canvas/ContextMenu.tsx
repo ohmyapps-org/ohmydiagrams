@@ -1,11 +1,4 @@
-import {
-  ArrowDownToLine,
-  ArrowUpToLine,
-  Copy,
-  Pencil,
-  Repeat2,
-  Trash2,
-} from 'lucide-react'
+import { ArrowDownToLine, ArrowUpToLine, Copy, Pencil, Repeat2, Trash2 } from 'lucide-react'
 import MenuShell, { MenuItem, MenuSeparator } from './MenuShell'
 
 export interface ContextMenuTarget {
@@ -66,11 +59,7 @@ export default function ContextMenu({
           />
         </>
       ) : (
-        <MenuItem
-          icon={<Repeat2 size={14} />}
-          label="Invertir dirección"
-          onClick={onReverse}
-        />
+        <MenuItem icon={<Repeat2 size={14} />} label="Invertir dirección" onClick={onReverse} />
       )}
       <MenuSeparator />
       <MenuItem

@@ -22,10 +22,7 @@ export interface PlanillaImport {
  * exported for the cases that need them — a preview that lists what was found
  * before drawing anything, or a different layout over the same model.
  */
-export function importPlanilla(
-  markdown: string,
-  kind: DiagramKind = 'useCase',
-): PlanillaImport {
+export function importPlanilla(markdown: string, kind: DiagramKind = 'useCase'): PlanillaImport {
   const model = parsePlanilla(markdown)
   return { document: layoutPlanilla(model, kind), model }
 }
