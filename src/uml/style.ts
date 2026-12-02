@@ -3,20 +3,10 @@ import { EDGE_SPECS, type UmlEdgeKind } from '../types/uml'
 /** Visual state an element can be in, shared by the canvas and the exporter. */
 export type ElementState = 'default' | 'selected' | 'flagged'
 
-export const MARKER_SHAPES = [
-  'open',
-  'triangle',
-  'filled',
-  'diamond',
-  'diamondFilled',
-] as const
+export const MARKER_SHAPES = ['open', 'triangle', 'filled', 'diamond', 'diamondFilled'] as const
 export type MarkerShape = (typeof MARKER_SHAPES)[number]
 
-export const ELEMENT_STATES: readonly ElementState[] = [
-  'default',
-  'selected',
-  'flagged',
-]
+export const ELEMENT_STATES: readonly ElementState[] = ['default', 'selected', 'flagged']
 
 export function markerId(shape: MarkerShape, state: ElementState): string {
   return `uml-marker-${shape}-${state}`
@@ -36,20 +26,14 @@ const STROKE_VAR: Record<ElementState, string> = {
   flagged: 'var(--app-danger)',
 }
 
-export function edgeVisual(
-  kind: UmlEdgeKind,
-  state: ElementState = 'default',
-): EdgeVisual {
+export function edgeVisual(kind: UmlEdgeKind, state: ElementState = 'default'): EdgeVisual {
   const spec = EDGE_SPECS[kind]
   return {
     strokeVar: STROKE_VAR[state],
     dashArray: spec.lineStyle === 'dashed' ? '7 5' : undefined,
-    markerUrl:
-      spec.marker === 'none' ? undefined : `url(#${markerId(spec.marker, state)})`,
+    markerUrl: spec.marker === 'none' ? undefined : `url(#${markerId(spec.marker, state)})`,
     startMarkerUrl:
-      spec.startMarker === 'none'
-        ? undefined
-        : `url(#${markerId(spec.startMarker, state)})`,
+      spec.startMarker === 'none' ? undefined : `url(#${markerId(spec.startMarker, state)})`,
     strokeWidth: state === 'default' ? 1.6 : 2.2,
   }
 }

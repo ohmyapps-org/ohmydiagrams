@@ -89,8 +89,7 @@ export function registerTools(server: McpServer, bridge: CanvasBridge): void {
         position: point.optional().describe('Coordenadas del lienzo, esquina superior izquierda'),
       },
     },
-    ({ kind, label, position }) =>
-      guard(() => bridge.call('addNode', { kind, label, position })),
+    ({ kind, label, position }) => guard(() => bridge.call('addNode', { kind, label, position })),
   )
 
   server.registerTool(
@@ -105,8 +104,7 @@ export function registerTools(server: McpServer, bridge: CanvasBridge): void {
         target: z.string().describe('Id del elemento de destino'),
       },
     },
-    ({ kind, source, target }) =>
-      guard(() => bridge.call('addEdge', { kind, source, target })),
+    ({ kind, source, target }) => guard(() => bridge.call('addEdge', { kind, source, target })),
   )
 
   server.registerTool(
@@ -124,9 +122,7 @@ export function registerTools(server: McpServer, bridge: CanvasBridge): void {
       },
     },
     ({ id, label, position, attributes, operations }) =>
-      guard(() =>
-        bridge.call('updateNode', { id, label, position, attributes, operations }),
-      ),
+      guard(() => bridge.call('updateNode', { id, label, position, attributes, operations })),
   )
 
   server.registerTool(
@@ -151,8 +147,7 @@ export function registerTools(server: McpServer, bridge: CanvasBridge): void {
         description: z.string().optional(),
       },
     },
-    ({ title, description }) =>
-      guard(() => bridge.call('setMeta', { title, description })),
+    ({ title, description }) => guard(() => bridge.call('setMeta', { title, description })),
   )
 
   server.registerTool(

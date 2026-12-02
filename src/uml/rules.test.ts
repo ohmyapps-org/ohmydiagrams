@@ -36,9 +36,7 @@ test('realization only goes from a class to an interface', () => {
 })
 
 test('class generalization stays within the same classifier kind', () => {
-  expect(canConnect('generalization', node('class', 'a'), node('class', 'b')).ok).toBe(
-    true,
-  )
+  expect(canConnect('generalization', node('class', 'a'), node('class', 'b')).ok).toBe(true)
   expect(canConnect('generalization', node('class'), node('interface')).ok).toBe(false)
 })
 

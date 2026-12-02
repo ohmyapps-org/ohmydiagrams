@@ -100,7 +100,9 @@ const includes = model.relations.filter((relation) => relation.kind === 'include
 const extends_ = model.relations.filter((relation) => relation.kind === 'extend').length
 
 console.log(`\n  ${args.input}  ->  ${args.output}`)
-console.log(`  ${actors} actores · ${useCases} casos de uso · ${includes} «include» · ${extends_} «extend»`)
+console.log(
+  `  ${actors} actores · ${useCases} casos de uso · ${includes} «include» · ${extends_} «extend»`,
+)
 console.log(`  ${document.nodes.length} nodos y ${document.edges.length} relaciones en el lienzo\n`)
 
 if (model.warnings.length > 0) {
@@ -109,7 +111,10 @@ if (model.warnings.length > 0) {
   console.log('')
 }
 
-function checklist(doc: { nodes: typeof document.nodes; edges: typeof document.edges; meta: typeof document.meta }, indent: string): number {
+function checklist(
+  doc: { nodes: typeof document.nodes; edges: typeof document.edges; meta: typeof document.meta },
+  indent: string,
+): number {
   const report = validate(doc.nodes, doc.edges, doc.meta)
   console.log(`${indent}Checklist UML 2.5: ${report.passed} de ${report.total}`)
   for (const item of report.items) {

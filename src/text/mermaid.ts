@@ -53,10 +53,7 @@ function failure(error: unknown): MermaidFailure {
   return {
     ok: false,
     code,
-    message:
-      typeof info?.message === 'string'
-        ? info.message
-        : 'No se pudo dibujar el diagrama.',
+    message: typeof info?.message === 'string' ? info.message : 'No se pudo dibujar el diagrama.',
     line: typeof info?.line === 'number' ? info.line : 0,
     column: typeof info?.column === 'number' ? info.column : 0,
     snippet: typeof info?.snippet === 'string' ? info.snippet : '',

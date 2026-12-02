@@ -28,8 +28,7 @@ export const useToasts = create<ToastState>((set, get) => ({
     set((state) => ({ toasts: [...state.toasts, { id, message, tone }] }))
     setTimeout(() => get().dismiss(id), DURATION_MS)
   },
-  dismiss: (id) =>
-    set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })),
+  dismiss: (id) => set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })),
 }))
 
 export const toast = {

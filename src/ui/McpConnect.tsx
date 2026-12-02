@@ -15,10 +15,31 @@ interface Platform {
 }
 
 const PLATFORMS: readonly Platform[] = [
-  { name: 'Claude', vendor: 'Anthropic', logo: '/claude-color.webp', steps: 'Configuración → Conectores → Agregar' },
-  { name: 'GPT', vendor: 'OpenAI', logo: '/openai.webp', invertLogo: true, steps: 'Configuración → Apps → Avanzado → Modo desarrollador' },
-  { name: 'Gemini', vendor: 'Google', logo: '/gemini-color.webp', steps: 'Conector MCP personalizado' },
-  { name: 'Grok', vendor: 'xAI', logo: '/grok.webp', steps: 'grok.com/connectors → Nuevo conector → Personalizado' },
+  {
+    name: 'Claude',
+    vendor: 'Anthropic',
+    logo: '/claude-color.webp',
+    steps: 'Configuración → Conectores → Agregar',
+  },
+  {
+    name: 'GPT',
+    vendor: 'OpenAI',
+    logo: '/openai.webp',
+    invertLogo: true,
+    steps: 'Configuración → Apps → Avanzado → Modo desarrollador',
+  },
+  {
+    name: 'Gemini',
+    vendor: 'Google',
+    logo: '/gemini-color.webp',
+    steps: 'Conector MCP personalizado',
+  },
+  {
+    name: 'Grok',
+    vendor: 'xAI',
+    logo: '/grok.webp',
+    steps: 'grok.com/connectors → Nuevo conector → Personalizado',
+  },
 ]
 
 type Status = 'checking' | 'ready' | 'unavailable'
@@ -89,8 +110,8 @@ function StatusLine({ status }: { status: Status }) {
     <p className="text-[11.5px] leading-snug text-warn">
       <AlertCircle size={12} className="mr-1 inline-block align-[-2px]" />
       Este servidor todavía no tiene el conector configurado (falta{' '}
-      <code className="text-[10.5px]">OHMYDIAGRAMS_OWNER_TOKEN</code> en el
-      despliegue). La URL de abajo no va a funcionar hasta entonces.
+      <code className="text-[10.5px]">OHMYDIAGRAMS_OWNER_TOKEN</code> en el despliegue). La URL de
+      abajo no va a funcionar hasta entonces.
     </p>
   )
 }
@@ -137,8 +158,8 @@ export default function McpConnect({ onClose }: { onClose: () => void }) {
           <div className="min-w-0 flex-1">
             <h2 className="text-[13.5px] font-semibold text-ink">Conectar tu plataforma de IA</h2>
             <p className="mt-0.5 text-[11.5px] leading-snug text-muted">
-              Pegá esta URL en los conectores de Claude, ChatGPT, Gemini o Grok. Vas a autorizar
-              la conexión una sola vez, del lado de la plataforma.
+              Pegá esta URL en los conectores de Claude, ChatGPT, Gemini o Grok. Vas a autorizar la
+              conexión una sola vez, del lado de la plataforma.
             </p>
           </div>
           <button
@@ -174,7 +195,10 @@ export default function McpConnect({ onClose }: { onClose: () => void }) {
 
         <div className="mb-1 space-y-1.5">
           {PLATFORMS.map((platform) => (
-            <div key={platform.name} className="flex items-center gap-2.5 rounded-control border border-line px-2.5 py-1.5">
+            <div
+              key={platform.name}
+              className="flex items-center gap-2.5 rounded-control border border-line px-2.5 py-1.5"
+            >
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px] border border-line bg-white p-0.5">
                 <img
                   src={platform.logo}

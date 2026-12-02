@@ -52,11 +52,7 @@ interface AgentState {
    * can stay where it was instead of snapping back to nowhere.
    */
   focus: Point | null
-  record: (
-    method: BridgeMethod,
-    status: AgentEventStatus,
-    focus?: Point | null,
-  ) => void
+  record: (method: BridgeMethod, status: AgentEventStatus, focus?: Point | null) => void
   reset: () => void
 }
 

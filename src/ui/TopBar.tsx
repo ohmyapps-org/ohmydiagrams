@@ -152,9 +152,7 @@ export default function TopBar() {
   const setUi = useDocument((state) => state.setUi)
   const align = useDocument((state) => state.align)
   const distribute = useDocument((state) => state.distribute)
-  const selectedCount = useDocument(
-    (state) => state.nodes.filter((node) => node.selected).length,
-  )
+  const selectedCount = useDocument((state) => state.nodes.filter((node) => node.selected).length)
   const closeDiagram = useLibrary((state) => state.closeDiagram)
   const createDiagram = useLibrary((state) => state.createDiagram)
   const toggleZen = useView((state) => state.toggleZen)
@@ -194,13 +192,27 @@ export default function TopBar() {
         label={`Nuevo diagrama de ${type.title.toLowerCase()}`}
         onClick={() => createDiagram(kind)}
       />
-      <ToolButton icon={<FolderOpen size={16} />} label="Abrir JSON (⌘O)" onClick={() => void importJson()} />
+      <ToolButton
+        icon={<FolderOpen size={16} />}
+        label="Abrir JSON (⌘O)"
+        onClick={() => void importJson()}
+      />
       <ToolButton icon={<Save size={16} />} label="Guardar JSON (⌘S)" onClick={exportJson} />
 
       <Divider />
 
-      <ToolButton icon={<Undo2 size={16} />} label="Deshacer (⌘Z)" onClick={undo} disabled={!canUndo} />
-      <ToolButton icon={<Redo2 size={16} />} label="Rehacer (⇧⌘Z)" onClick={redo} disabled={!canRedo} />
+      <ToolButton
+        icon={<Undo2 size={16} />}
+        label="Deshacer (⌘Z)"
+        onClick={undo}
+        disabled={!canUndo}
+      />
+      <ToolButton
+        icon={<Redo2 size={16} />}
+        label="Rehacer (⇧⌘Z)"
+        onClick={redo}
+        disabled={!canRedo}
+      />
 
       <Divider />
 
@@ -244,11 +256,7 @@ export default function TopBar() {
 
       <Divider />
 
-      <ToolButton
-        icon={<Maximize2 size={16} />}
-        label="Modo zen (Z)"
-        onClick={toggleZen}
-      />
+      <ToolButton icon={<Maximize2 size={16} />} label="Modo zen (Z)" onClick={toggleZen} />
       <ThemeButton />
       <ConnectionsMenu />
       <ExportMenu />

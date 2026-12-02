@@ -1,11 +1,6 @@
 import { create } from 'zustand'
 import { probeConnection } from '../llm/client'
-import {
-  EMPTY_LLM_CONFIG,
-  isLlmConfigured,
-  trimConfig,
-  type LlmConfig,
-} from '../llm/types'
+import { EMPTY_LLM_CONFIG, isLlmConfigured, trimConfig, type LlmConfig } from '../llm/types'
 
 /**
  * The connection lives in `localStorage`, next to the theme and the document.
@@ -79,9 +74,7 @@ export const useLlm = create<LlmState>((set) => ({
     set({ probe: 'testing', probeError: null })
     const result = await probeConnection(next)
     set(
-      result.ok
-        ? { probe: 'ok', probeError: null }
-        : { probe: 'error', probeError: result.error },
+      result.ok ? { probe: 'ok', probeError: null } : { probe: 'error', probeError: result.error },
     )
     return result.ok
   },

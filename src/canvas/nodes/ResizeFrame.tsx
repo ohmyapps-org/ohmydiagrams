@@ -15,12 +15,7 @@ interface Props {
 /** The four sides, each grabbable along its whole length. */
 const LINES: readonly ControlLinePosition[] = ['top', 'right', 'bottom', 'left']
 
-const CORNERS: readonly ControlPosition[] = [
-  'top-left',
-  'top-right',
-  'bottom-right',
-  'bottom-left',
-]
+const CORNERS: readonly ControlPosition[] = ['top-left', 'top-right', 'bottom-right', 'bottom-left']
 
 /**
  * Transform box around the selected node: every side is grabbable along its

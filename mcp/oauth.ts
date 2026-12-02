@@ -105,7 +105,12 @@ const CORS_HEADERS = {
 function json(body: unknown, status = 200, extraHeaders: HeadersInit = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...CORS_HEADERS, ...extraHeaders },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      ...CORS_HEADERS,
+      ...extraHeaders,
+    },
   })
 }
 
@@ -125,7 +130,12 @@ export function verifyAccessToken(token: string): AccessTokenInfo | null {
     accessTokens.delete(token)
     return null
   }
-  return { token, clientId: stored.clientId, scopes: stored.scope, expiresAt: Math.floor(stored.expiresAt / 1000) }
+  return {
+    token,
+    clientId: stored.clientId,
+    scopes: stored.scope,
+    expiresAt: Math.floor(stored.expiresAt / 1000),
+  }
 }
 
 /**
@@ -170,9 +180,18 @@ function protectedResourceMetadata(origin: string) {
 }
 
 function consentPage(params: URLSearchParams, error?: string): Response {
-  const hidden = ['client_id', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'scope']
+  const hidden = [
+    'client_id',
+    'redirect_uri',
+    'state',
+    'code_challenge',
+    'code_challenge_method',
+    'scope',
+  ]
     .filter((key) => params.get(key) !== null)
-    .map((key) => `<input type="hidden" name="${key}" value="${escapeHtml(params.get(key) ?? '')}">`)
+    .map(
+      (key) => `<input type="hidden" name="${key}" value="${escapeHtml(params.get(key) ?? '')}">`,
+    )
     .join('\n')
   return html(`<!doctype html>
 <html><head><meta charset="utf-8"><title>Conectar con Oh My Diagrams</title>
@@ -196,7 +215,10 @@ function consentPage(params: URLSearchParams, error?: string): Response {
 }
 
 function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
+  return value.replace(
+    /[&<>"']/g,
+    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!,
+  )
 }
 
 async function handleRegister(request: Request): Promise<Response> {
@@ -243,11 +265,17 @@ function handleAuthorizeGet(url: URL): Response {
   const codeChallengeMethod = url.searchParams.get('code_challenge_method')
 
   const client = clientId ? clients.get(clientId) : undefined
-  if (!client) return oauthError(400, 'invalid_request', 'client_id desconocido. Registrate primero en /register.')
+  if (!client)
+    return oauthError(
+      400,
+      'invalid_request',
+      'client_id desconocido. Registrate primero en /register.',
+    )
   if (!redirectUri || !client.redirect_uris.includes(redirectUri)) {
     return oauthError(400, 'invalid_request', 'redirect_uri no coincide con el registrado.')
   }
-  if (responseType !== 'code') return oauthError(400, 'unsupported_response_type', 'Sólo se soporta "code".')
+  if (responseType !== 'code')
+    return oauthError(400, 'unsupported_response_type', 'Sólo se soporta "code".')
   if (!codeChallenge || codeChallengeMethod !== 'S256') {
     return oauthError(400, 'invalid_request', 'Falta PKCE (code_challenge con method S256).')
   }
@@ -287,7 +315,10 @@ async function handleAuthorizePost(request: Request): Promise<Response> {
   return Response.redirect(redirect.toString(), 302)
 }
 
-function authenticateClient(form: URLSearchParams, authHeader: string | null): StoredClient | undefined {
+function authenticateClient(
+  form: URLSearchParams,
+  authHeader: string | null,
+): StoredClient | undefined {
   let clientId = form.get('client_id') ?? undefined
   let clientSecret = form.get('client_secret') ?? undefined
   if (!clientId && authHeader?.startsWith('Basic ')) {
@@ -333,7 +364,11 @@ async function handleToken(request: Request): Promise<Response> {
     return json(issueTokens(client.client_id, stored.scope))
   }
 
-  return oauthError(400, 'unsupported_grant_type', 'Sólo se soportan authorization_code y refresh_token.')
+  return oauthError(
+    400,
+    'unsupported_grant_type',
+    'Sólo se soportan authorization_code y refresh_token.',
+  )
 }
 
 // Rotated on every use: each refresh_token grant issues a new one and
@@ -341,8 +376,16 @@ async function handleToken(request: Request): Promise<Response> {
 function issueTokens(clientId: string, scope: string[]) {
   const accessToken = randomToken()
   const refreshToken = randomToken()
-  accessTokens.set(accessToken, { clientId, scope, expiresAt: Date.now() + ACCESS_TOKEN_TTL_S * 1000 })
-  refreshTokens.set(refreshToken, { clientId, scope, expiresAt: Date.now() + REFRESH_TOKEN_TTL_S * 1000 })
+  accessTokens.set(accessToken, {
+    clientId,
+    scope,
+    expiresAt: Date.now() + ACCESS_TOKEN_TTL_S * 1000,
+  })
+  refreshTokens.set(refreshToken, {
+    clientId,
+    scope,
+    expiresAt: Date.now() + REFRESH_TOKEN_TTL_S * 1000,
+  })
   return {
     access_token: accessToken,
     token_type: 'Bearer',

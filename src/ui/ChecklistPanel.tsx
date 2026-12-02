@@ -27,9 +27,7 @@ function FixButton({ fix }: { fix: ValidationFix }) {
         updateNodeData(fix.nodeId, { label: fix.value })
         break
       case 'focusMeta':
-        document
-          .querySelector<HTMLInputElement>('input[data-diagram-title]')
-          ?.focus()
+        document.querySelector<HTMLInputElement>('input[data-diagram-title]')?.focus()
         break
     }
   }
@@ -54,8 +52,7 @@ function ValidationRow({ item }: { item: ValidationItem }) {
   const setFlagged = useDocument((state) => state.setFlagged)
   const flagged = useDocument(
     (state) =>
-      item.elementIds.length > 0 &&
-      item.elementIds.every((id) => state.ui.flagged.includes(id)),
+      item.elementIds.length > 0 && item.elementIds.every((id) => state.ui.flagged.includes(id)),
   )
 
   const failed = item.status === 'fail'
@@ -105,21 +102,15 @@ function ValidationRow({ item }: { item: ValidationItem }) {
           </p>
           {failed ? (
             <>
-              <p className="mt-0.5 text-[11.5px] leading-snug text-danger">
-                {item.message}
-              </p>
-              <p className="mt-0.5 text-[11.5px] leading-snug text-muted">
-                {item.suggestion}
-              </p>
+              <p className="mt-0.5 text-[11.5px] leading-snug text-danger">{item.message}</p>
+              <p className="mt-0.5 text-[11.5px] leading-snug text-muted">{item.suggestion}</p>
               {item.fixes.map((fix, index) => (
                 <FixButton key={`${item.id}-fix-${index}`} fix={fix} />
               ))}
             </>
           ) : (
             item.suggestion && (
-              <p className="mt-0.5 text-[11.5px] leading-snug text-faint">
-                {item.suggestion}
-              </p>
+              <p className="mt-0.5 text-[11.5px] leading-snug text-faint">{item.suggestion}</p>
             )
           )}
         </div>
@@ -130,9 +121,7 @@ function ValidationRow({ item }: { item: ValidationItem }) {
 
 function Empty({ children }: { children: ReactNode }) {
   return (
-    <p className="px-5 py-8 text-center text-[12.5px] leading-relaxed text-muted">
-      {children}
-    </p>
+    <p className="px-5 py-8 text-center text-[12.5px] leading-relaxed text-muted">{children}</p>
   )
 }
 
@@ -151,8 +140,8 @@ function ValidationTab() {
   if (report.total === 0) {
     return (
       <Empty>
-        {diagramType(kind).title} todavía no tiene reglas propias. Dibujá libre:
-        se guarda, se exporta y se abre igual que cualquier otro diagrama.
+        {diagramType(kind).title} todavía no tiene reglas propias. Dibujá libre: se guarda, se
+        exporta y se abre igual que cualquier otro diagrama.
       </Empty>
     )
   }
@@ -161,8 +150,8 @@ function ValidationTab() {
     <>
       {report.blank ? (
         <p className="px-3.5 pb-3 text-[12px] leading-relaxed text-muted">
-          {report.total} reglas de UML 2.5 esperando. La validación arranca con
-          el primer elemento del lienzo.
+          {report.total} reglas de UML 2.5 esperando. La validación arranca con el primer elemento
+          del lienzo.
         </p>
       ) : (
         <ProgressBar passed={report.passed} total={report.total} />
@@ -185,12 +174,7 @@ function GuideTab() {
 
   return (
     <>
-      <ProgressBar
-        passed={done}
-        total={steps.length}
-        unit="pasos"
-        doneLabel="Guía completa"
-      />
+      <ProgressBar passed={done} total={steps.length} unit="pasos" doneLabel="Guía completa" />
       <ol className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-3">
         {steps.map((step, index) => {
           const checked = guideChecks[step.id] ?? false
@@ -217,9 +201,7 @@ function GuideTab() {
                     <span className="mr-1 text-faint">{index + 1}.</span>
                     {step.title}
                   </p>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-muted">
-                    {step.guidance}
-                  </p>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-muted">{step.guidance}</p>
                   <p className="mt-1 rounded-[5px] bg-accent-soft px-1.5 py-0.5 text-[11px] leading-snug text-accent">
                     {step.example}
                   </p>
@@ -241,9 +223,7 @@ export default function ChecklistPanel({ tab, onTabChange }: Props) {
   const tabs: { id: ChecklistTab; label: string }[] = [
     { id: 'validation', label: 'Validación' },
     ...(type.guide.length > 0 ? [{ id: 'guide' as const, label: 'Guía' }] : []),
-    ...(type.requirements
-      ? [{ id: 'requirements' as const, label: 'Requisitos' }]
-      : []),
+    ...(type.requirements ? [{ id: 'requirements' as const, label: 'Requisitos' }] : []),
   ]
   const active = tabs.some((entry) => entry.id === tab) ? tab : 'validation'
 
@@ -256,9 +236,7 @@ export default function ChecklistPanel({ tab, onTabChange }: Props) {
             type="button"
             onClick={() => onTabChange(entry.id)}
             className={`flex-1 rounded-control px-3 py-1.5 text-[12.5px] font-medium transition ${
-              active === entry.id
-                ? 'bg-accent-soft text-accent'
-                : 'text-muted hover:text-ink'
+              active === entry.id ? 'bg-accent-soft text-accent' : 'text-muted hover:text-ink'
             }`}
           >
             {entry.label}

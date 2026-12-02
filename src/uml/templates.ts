@@ -15,11 +15,7 @@ const ROW_SPACING = 100
 /** Horizontal air between the actor and the left wall of the boundary. */
 const ACTOR_GAP = 60
 
-const USE_CASE_LABELS = [
-  'Registrar venta',
-  'Consultar stock',
-  'Emitir comprobante',
-] as const
+const USE_CASE_LABELS = ['Registrar venta', 'Consultar stock', 'Emitir comprobante'] as const
 
 /**
  * The canonical use case diagram: one actor outside the system boundary, three
@@ -59,9 +55,7 @@ export function createUseCaseSkeleton(center: Point): Fragment {
 
   return {
     nodes: [boundary, actor, ...useCases],
-    edges: useCases.map((useCase) =>
-      createEdge('association', actor.id, useCase.id),
-    ),
+    edges: useCases.map((useCase) => createEdge('association', actor.id, useCase.id)),
   }
 }
 
@@ -88,24 +82,14 @@ export function createClassSkeleton(center: Point): Fragment {
     attributes: ['-fecha: Date', '-total: Decimal'],
     operations: ['+confirmar(): void'],
   })
-  const linea = createNode(
-    'class',
-    { x: origin.x + col, y: origin.y + row },
-    'LineaPedido',
-    {
-      attributes: ['-cantidad: Integer', '-precio: Decimal'],
-      operations: [],
-    },
-  )
-  const producto = createNode(
-    'class',
-    { x: origin.x + col * 2, y: origin.y + row },
-    'Producto',
-    {
-      attributes: ['-nombre: String', '-precio: Decimal'],
-      operations: [],
-    },
-  )
+  const linea = createNode('class', { x: origin.x + col, y: origin.y + row }, 'LineaPedido', {
+    attributes: ['-cantidad: Integer', '-precio: Decimal'],
+    operations: [],
+  })
+  const producto = createNode('class', { x: origin.x + col * 2, y: origin.y + row }, 'Producto', {
+    attributes: ['-nombre: String', '-precio: Decimal'],
+    operations: [],
+  })
 
   return {
     nodes: [cliente, pedido, linea, producto],

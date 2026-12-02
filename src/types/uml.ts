@@ -16,11 +16,7 @@ export type UmlNodeKind =
   | 'text'
 
 /** Classifiers that belong on a class diagram. */
-export const CLASSIFIER_KINDS: readonly UmlNodeKind[] = [
-  'class',
-  'interface',
-  'enumeration',
-]
+export const CLASSIFIER_KINDS: readonly UmlNodeKind[] = ['class', 'interface', 'enumeration']
 
 export function isClassifierKind(kind: UmlNodeKind): boolean {
   return kind === 'class' || kind === 'interface' || kind === 'enumeration'
@@ -340,12 +336,7 @@ export const EDGE_SPECS: Record<UmlEdgeKind, EdgeKindSpec> = {
 }
 
 /** Node kinds that count as generic drawing shapes rather than UML elements. */
-export const GENERIC_KINDS: readonly UmlNodeKind[] = [
-  'rectangle',
-  'ellipse',
-  'diamond',
-  'text',
-]
+export const GENERIC_KINDS: readonly UmlNodeKind[] = ['rectangle', 'ellipse', 'diamond', 'text']
 
 export function isUmlNodeKind(value: string): value is UmlNodeKind {
   return value in NODE_SPECS

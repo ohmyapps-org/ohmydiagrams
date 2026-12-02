@@ -143,11 +143,7 @@ const HANDLERS: HandlerMap = {
     if (!isUmlNodeKind(kind)) throw new Error(`"${kind}" no es un tipo de forma.`)
     const node = useDocument
       .getState()
-      .addNode(
-        kind,
-        position ?? rightOfEverything(useDocument.getState().nodes),
-        label,
-      )
+      .addNode(kind, position ?? rightOfEverything(useDocument.getState().nodes), label)
     return { id: node.id }
   },
 
@@ -203,9 +199,7 @@ const HANDLERS: HandlerMap = {
     const kind = useDocument.getState().kind
     const skeleton = SKELETONS[kind]
     if (!skeleton) {
-      throw new Error(
-        `${diagramType(kind).title} todavía no tiene un diagrama de ejemplo.`,
-      )
+      throw new Error(`${diagramType(kind).title} todavía no tiene un diagrama de ejemplo.`)
     }
     const fragment = skeleton(center ?? { x: 0, y: 0 })
     useDocument.getState().insertFragment(fragment)

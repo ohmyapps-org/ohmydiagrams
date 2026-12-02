@@ -17,9 +17,7 @@ function measurer(): CanvasRenderingContext2D | null {
   if (context !== undefined) return context
   // Falls back to an estimate when there is no DOM (tests, SSR).
   context =
-    typeof document === 'undefined'
-      ? null
-      : document.createElement('canvas').getContext('2d')
+    typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
   return context
 }
 
@@ -32,12 +30,7 @@ export function measureText(text: string, fontSize: number, bold = false): numbe
 }
 
 /** Greedy word wrap that mirrors how the browser lays the label out on canvas. */
-export function wrapText(
-  text: string,
-  maxWidth: number,
-  fontSize: number,
-  bold = false,
-): string[] {
+export function wrapText(text: string, maxWidth: number, fontSize: number, bold = false): string[] {
   const paragraphs = text.split('\n')
   const lines: string[] = []
 

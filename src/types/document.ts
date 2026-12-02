@@ -16,9 +16,7 @@ export const DIAGRAM_KINDS: readonly DiagramKind[] = [
 ]
 
 export function isDiagramKind(value: unknown): value is DiagramKind {
-  return (
-    typeof value === 'string' && DIAGRAM_KINDS.includes(value as DiagramKind)
-  )
+  return typeof value === 'string' && DIAGRAM_KINDS.includes(value as DiagramKind)
 }
 
 /** What the home view lists, without loading a single node. */

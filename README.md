@@ -14,6 +14,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
 ## Características
 
 **Inicio y biblioteca**
+
 - Pantalla de inicio con tus diagramas guardados, cada uno con su tipo, su
   tamaño y cuándo lo tocaste por última vez. Abrir, duplicar, borrar o cargar
   un JSON, y arriba las tarjetas para empezar uno nuevo.
@@ -26,6 +27,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
   (`src/diagrams/registry.ts`).
 
 **Lienzo**
+
 - Lienzo infinito con paneo, zoom, grilla de puntos y ajuste a la grilla.
 - Paleta con búsqueda: Actor, Caso de uso, Límite del sistema, Nota, y formas
   genéricas (rectángulo, elipse, rombo, texto).
@@ -59,12 +61,14 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
   que la IA corrige y reintenta hasta que dibuje.
 
 **Relaciones UML**
+
 - Asociación, `«include»`, `«extend»`, generalización, conector de nota y flecha
   genérica.
 - Las combinaciones de extremos inválidas se rechazan al dibujarlas y se explica
   la regla de UML que se estaba rompiendo.
 
 **Validación (la parte central)**
+
 - 17 reglas que se recalculan con cada cambio del grafo: existencia de actores y
   casos de uso, nombres en infinitivo, nombres únicos, contención dentro del
   límite, conectividad, ciclos de `«include»`, dirección de las relaciones,
@@ -76,6 +80,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
 - Segunda pestaña con la guía del proceso de modelado paso a paso.
 
 **Requisitos**
+
 - Importación de la especificación de requisitos en PDF, Markdown o texto plano,
   leída dentro del navegador (pdf.js se carga sólo si abrís un PDF).
 - La lectura propone casos de uso a partir de las frases que enuncian una
@@ -86,6 +91,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
   corre el modelo, sin cambiar nada de la interfaz de usuario.
 
 **Especificacion en Markdown (planillas)**
+
 - Importador estructurado para documentos que **ya declaran el modelo** en vez
   de enunciarlo en prosa: un cuadro de actores con su generalizacion, un cuadro
   de casos de uso por actor, y los cuadros de «include» y «extend». Con esos
@@ -118,6 +124,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
   encadenarlo.
 
 **Agentes (MCP)**
+
 - Servidor MCP que expone el lienzo abierto a un agente: leer el diagrama,
   crear y conectar elementos, renombrar, borrar y consultar la checklist.
 - **Conector remoto por URL**, que es el camino principal: se pega la URL
@@ -141,6 +148,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
   loopback) y `/mcp` no existe.
 
 **Modelo propio (avanzado)**
+
 - La otra conexión saliente, ahora detrás del enlace "Avanzado" del menú
   "Conexiones": la app llamando a un modelo con tu propia clave.
 - Cuatro botones de un clic (Claude, GPT, Gemini y Grok) completan la URL base y
@@ -159,6 +167,7 @@ para quien prefiere escribir, o para que lo escriba una IA: ver abajo.
   donde esté publicada la app.
 
 **Persistencia y exportación**
+
 - Autoguardado en `localStorage` con escritura diferida: un índice con la
   biblioteca (`ohmydiagrams:library:v1`) y un archivo por diagrama
   (`ohmydiagrams:doc:<id>`). El documento único de las versiones anteriores se
@@ -198,10 +207,10 @@ además el conector remoto por URL, definí la frase de paso antes de arrancarlo
 OHMYDIAGRAMS_OWNER_TOKEN='una frase larga' bun run mcp
 ```
 
-| Variable | Para qué |
-| --- | --- |
-| `OHMYDIAGRAMS_OWNER_TOKEN` | Habilita `/mcp` y el OAuth. Sin ella el conector remoto no existe. |
-| `OHMYDIAGRAMS_BRIDGE_PORT` | Puerto del puente (por defecto `7823`). Va en los dos lados. |
+| Variable                   | Para qué                                                                           |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| `OHMYDIAGRAMS_OWNER_TOKEN` | Habilita `/mcp` y el OAuth. Sin ella el conector remoto no existe.                 |
+| `OHMYDIAGRAMS_BRIDGE_PORT` | Puerto del puente (por defecto `7823`). Va en los dos lados.                       |
 | `OHMYDIAGRAMS_BRIDGE_HOST` | Interfaz donde escucha. Por defecto `127.0.0.1`; cambiala sólo detrás de un proxy. |
 
 ## Arquitectura

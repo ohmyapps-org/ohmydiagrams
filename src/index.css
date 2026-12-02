@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "@xyflow/react/dist/style.css";
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -45,7 +45,7 @@
   --app-skeleton-sheen: rgb(255 255 255 / 0.55);
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   color-scheme: dark;
 
   --app-bg: #0f1115;
@@ -105,8 +105,8 @@
   --radius-panel: 12px;
   --radius-control: 8px;
 
-  --font-sans: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  --font-sans:
+    ui-sans-serif, -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 html,
@@ -131,7 +131,7 @@ body {
  * instead of as tinted rectangles. Fixed and inert: it never takes a click.
  */
 body::before {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -176,9 +176,7 @@ body::before {
  * over it, so nothing washes out the text.
  */
 .glass-card {
-  background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.3), transparent 45%),
-    var(--app-glass);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.3), transparent 45%), var(--app-glass);
   backdrop-filter: blur(14px) saturate(170%);
   border: 1px solid var(--app-border);
   box-shadow: var(--app-shadow);
@@ -188,10 +186,9 @@ body::before {
     border-color 160ms ease;
 }
 
-[data-theme="dark"] .glass-card {
+[data-theme='dark'] .glass-card {
   background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.07), transparent 45%),
-    var(--app-glass);
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07), transparent 45%), var(--app-glass);
 }
 
 .glass-card:hover {
@@ -347,7 +344,7 @@ body::before {
 }
 
 .react-flow__resize-control.uml-resize-line::after {
-  content: "";
+  content: '';
   position: absolute;
   background: var(--app-accent);
   opacity: 0.55;
@@ -428,13 +425,11 @@ button {
 }
 
 button:disabled {
-  cursor: not-allowed
+  cursor: not-allowed;
 }
 
 .requirements-table {
-
   @apply select-none;
-
 }
 
 /* --- Skeletons ----------------------------------------------------------- */
@@ -451,16 +446,11 @@ button:disabled {
 }
 
 .skeleton::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--app-skeleton-sheen),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--app-skeleton-sheen), transparent);
   animation: skeleton-sweep 1.5s ease-in-out infinite;
 }
 

@@ -1,9 +1,4 @@
-import {
-  type DocumentMeta,
-  type UmlEdge,
-  type UmlNode,
-  nodeKindOf,
-} from '../types/uml'
+import { type DocumentMeta, type UmlEdge, type UmlNode, nodeKindOf } from '../types/uml'
 import { contains, intersects, nodeRect } from './geometry'
 import {
   associationDegree,
@@ -49,12 +44,7 @@ interface RuleContext {
   boundaries: UmlNode[]
 }
 
-export function pass(
-  number: number,
-  id: string,
-  title: string,
-  suggestion = '',
-): ValidationItem {
+export function pass(number: number, id: string, title: string, suggestion = ''): ValidationItem {
   return {
     id,
     number,
@@ -98,16 +88,10 @@ const list = (nodes: readonly UmlNode[], max = 3): string => {
  * cases are internal fragments. When that pattern is inverted the edge was
  * almost certainly drawn backwards.
  */
-function looksReversed(
-  index: GraphIndex,
-  edge: UmlEdge,
-  kind: 'include' | 'extend',
-): boolean {
+function looksReversed(index: GraphIndex, edge: UmlEdge, kind: 'include' | 'extend'): boolean {
   const sourceLinked = associationDegree(index, edge.source) > 0
   const targetLinked = associationDegree(index, edge.target) > 0
-  return kind === 'include'
-    ? !sourceLinked && targetLinked
-    : sourceLinked && !targetLinked
+  return kind === 'include' ? !sourceLinked && targetLinked : sourceLinked && !targetLinked
 }
 
 /**
@@ -116,10 +100,7 @@ function looksReversed(
  * classic reversed triangle.
  */
 function generalizationLooksReversed(index: GraphIndex, edge: UmlEdge): boolean {
-  return (
-    associationDegree(index, edge.target) === 0 &&
-    associationDegree(index, edge.source) >= 2
-  )
+  return associationDegree(index, edge.target) === 0 && associationDegree(index, edge.source) >= 2
 }
 
 /* -------------------------------------------------------------------------- */
@@ -216,9 +197,7 @@ function ruleUseCasesInside(ctx: RuleContext): ValidationItem {
     )
   }
   const boxes = ctx.boundaries.map(nodeRect)
-  const outside = ctx.useCases.filter(
-    (node) => !boxes.some((box) => contains(box, nodeRect(node))),
-  )
+  const outside = ctx.useCases.filter((node) => !boxes.some((box) => contains(box, nodeRect(node))))
   if (outside.length === 0 && ctx.useCases.length > 0) {
     return pass(5, id, title, 'Todos quedan encerrados por el límite.')
   }
@@ -248,9 +227,7 @@ function ruleActorsOutside(ctx: RuleContext): ValidationItem {
     return pass(6, id, title, 'Nada que verificar todavía.')
   }
   const boxes = ctx.boundaries.map(nodeRect)
-  const inside = ctx.actors.filter((node) =>
-    boxes.some((box) => intersects(box, nodeRect(node))),
-  )
+  const inside = ctx.actors.filter((node) => boxes.some((box) => intersects(box, nodeRect(node))))
   return inside.length === 0
     ? pass(6, id, title, 'Los actores quedan fuera del sistema.')
     : fail(
@@ -314,19 +291,11 @@ function ruleActorsHaveAssociations(ctx: RuleContext): ValidationItem {
       )
 }
 
-function associationsBetween(
-  ctx: RuleContext,
-  kind: 'useCase' | 'actor',
-): UmlEdge[] {
+function associationsBetween(ctx: RuleContext, kind: 'useCase' | 'actor'): UmlEdge[] {
   return edgesOfKind(ctx.index, 'association').filter((edge) => {
     const source = ctx.index.nodeById.get(edge.source)
     const target = ctx.index.nodeById.get(edge.target)
-    return (
-      !!source &&
-      !!target &&
-      nodeKindOf(source) === kind &&
-      nodeKindOf(target) === kind
-    )
+    return !!source && !!target && nodeKindOf(source) === kind && nodeKindOf(target) === kind
   })
 }
 
@@ -507,7 +476,9 @@ function ruleGeneralizationDirection(ctx: RuleContext): ValidationItem {
   const problems: string[] = []
   if (cyclic.size > 0) problems.push(`${cyclic.size} forman una jerarquía circular`)
   if (reversed.length > 0) {
-    problems.push(`${reversed.length} parece(n) invertida(s): el padre no tiene asociaciones y el hijo sí`)
+    problems.push(
+      `${reversed.length} parece(n) invertida(s): el padre no tiene asociaciones y el hijo sí`,
+    )
   }
 
   return fail(

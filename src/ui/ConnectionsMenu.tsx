@@ -46,9 +46,7 @@ function Row({
           <span className="text-[13px] font-medium text-ink">{title}</span>
           <span className={`shrink-0 truncate text-[11px] ${tone}`}>{state}</span>
         </span>
-        <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">
-          {description}
-        </span>
+        <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{description}</span>
       </span>
     </button>
   )
@@ -114,9 +112,7 @@ export default function ConnectionsMenu() {
             }}
           />
           <Row
-            icon={
-              status === 'off' ? <Plug size={15} /> : <Bloub size={20} mood={mood} />
-            }
+            icon={status === 'off' ? <Plug size={15} /> : <Bloub size={20} mood={mood} />}
             title="Agente MCP local"
             state={busy ? 'Trabajando…' : bridge.label}
             tone={bridge.tone}

@@ -46,8 +46,8 @@ function EmptyState() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
       <p className="text-[12.5px] leading-snug text-muted">
-        Importá la especificación de requisitos y te propongo los casos de uso
-        que deberían estar en el diagrama.
+        Importá la especificación de requisitos y te propongo los casos de uso que deberían estar en
+        el diagrama.
       </p>
       <SavedSpecs />
       <button
@@ -75,10 +75,7 @@ function ReadingState() {
   const sourceName = useRequirements((state) => state.sourceName)
 
   return (
-    <SkeletonBlock
-      label="Leyendo la especificación"
-      className="flex min-h-0 flex-1 flex-col"
-    >
+    <SkeletonBlock label="Leyendo la especificación" className="flex min-h-0 flex-1 flex-col">
       <div className="px-3.5 pb-3 pt-3">
         <div className="mb-1.5 flex items-baseline justify-between">
           <Skeleton className="h-3 w-32" />
@@ -116,11 +113,7 @@ function CandidateRow({
   const dismiss = useRequirements((state) => state.dismiss)
 
   const add = (): void => {
-    const node = addNode(
-      'useCase',
-      nextUseCaseSlot(useDocument.getState().nodes),
-      candidate.name,
-    )
+    const node = addNode('useCase', nextUseCaseSlot(useDocument.getState().nodes), candidate.name)
     selectOnly([node.id])
   }
 
@@ -142,9 +135,7 @@ function CandidateRow({
           {candidate.name}
         </p>
         {candidate.actor && (
-          <p className="mt-0.5 text-[11px] leading-snug text-faint">
-            Actor: {candidate.actor}
-          </p>
+          <p className="mt-0.5 text-[11px] leading-snug text-faint">Actor: {candidate.actor}</p>
         )}
         <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-faint">
           {candidate.source}

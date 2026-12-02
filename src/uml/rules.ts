@@ -29,11 +29,7 @@ const UML_ENDPOINTS: readonly UmlNodeKind[] = ['actor', 'useCase']
  * importing JSON or by changing an element's kind in the properties panel —
  * that is what the checklist (rules 9, 10, 15) is for.
  */
-export function canConnect(
-  kind: UmlEdgeKind,
-  source: UmlNode,
-  target: UmlNode,
-): ConnectionVerdict {
+export function canConnect(kind: UmlEdgeKind, source: UmlNode, target: UmlNode): ConnectionVerdict {
   const from = nodeKindOf(source)
   const to = nodeKindOf(target)
   const selfLink = source.id === target.id
@@ -72,9 +68,7 @@ export function canConnect(
   if (kind === 'dependency') {
     if (selfLink) return deny('Una dependencia necesita dos elementos distintos.')
     if (!isClassifierKind(from) || !isClassifierKind(to)) {
-      return deny(
-        'La dependencia une clasificadores (clases, interfaces o enumeraciones).',
-      )
+      return deny('La dependencia une clasificadores (clases, interfaces o enumeraciones).')
     }
     return OK
   }
@@ -94,9 +88,7 @@ export function canConnect(
     case 'association':
       if (isClassifierKind(from) && isClassifierKind(to)) return OK
       if (!UML_ENDPOINTS.includes(from) || !UML_ENDPOINTS.includes(to)) {
-        return deny(
-          'Una asociación une un actor con un caso de uso, o dos clasificadores.',
-        )
+        return deny('Una asociación une un actor con un caso de uso, o dos clasificadores.')
       }
       if (from === to) {
         return deny(
@@ -117,9 +109,7 @@ export function canConnect(
     case 'extend':
       if (selfLink) return deny('Un caso de uso no puede extenderse a sí mismo.')
       if (from !== 'useCase' || to !== 'useCase') {
-        return deny(
-          '«extend» va del caso de uso que extiende hacia el caso de uso base.',
-        )
+        return deny('«extend» va del caso de uso que extiende hacia el caso de uso base.')
       }
       return OK
 
@@ -167,8 +157,7 @@ export const CONNECTION_HINTS: Record<UmlEdgeKind, string> = {
   extend: 'Arrastrá del caso que extiende al caso base.',
   generalization: 'Arrastrá del hijo al padre.',
   aggregation: 'Arrastrá del todo a la parte. El diamante hueco queda en el todo.',
-  composition:
-    'Arrastrá del compuesto a la parte. El diamante relleno queda en el compuesto.',
+  composition: 'Arrastrá del compuesto a la parte. El diamante relleno queda en el compuesto.',
   dependency: 'Arrastrá del elemento que depende al que usa.',
   realization: 'Arrastrá de la clase a la interfaz que implementa.',
   noteLink: 'Arrastrá de una nota al elemento que anota.',

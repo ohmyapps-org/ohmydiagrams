@@ -40,10 +40,7 @@ test('reads candidates out of a fenced json answer', async () => {
 \`\`\``)
 
   const candidates = await createLlmExtractor(CONFIG).extract('spec')
-  expect(candidates.map((item) => item.name)).toEqual([
-    'Registrar venta',
-    'Consultar stock',
-  ])
+  expect(candidates.map((item) => item.name)).toEqual(['Registrar venta', 'Consultar stock'])
   expect(candidates[0]?.actor).toBe('Vendedor')
   expect(candidates[0]?.compliant).toBe(true)
   // "sistema" is the subject of every requirement, never an actor.
@@ -65,9 +62,7 @@ test('accepts an empty list as a real answer', async () => {
 
 test('fails loudly when the answer holds no list', async () => {
   reply('No encontré requisitos funcionales en el documento.')
-  expect(createLlmExtractor(CONFIG).extract('spec')).rejects.toThrow(
-    'no devolvió una lista',
-  )
+  expect(createLlmExtractor(CONFIG).extract('spec')).rejects.toThrow('no devolvió una lista')
 })
 
 test('surfaces the server error instead of an empty list', async () => {

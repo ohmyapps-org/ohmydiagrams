@@ -38,18 +38,23 @@ export function layoutPlanilla(model: PlanillaModel, kind: DiagramKind = 'useCas
   const columns = buildColumns(model, actors)
 
   const rows = Math.max(1, ...columns.map((column) => column.codes.length))
-  const width = columns.length * NODE_SPECS.useCase.width
-    + Math.max(0, columns.length - 1) * COLUMN_GAP
-    + INSET * 2
-  const height = TITLE_BAND
-    + rows * NODE_SPECS.useCase.height
-    + Math.max(0, rows - 1) * ROW_GAP
-    + INSET
+  const width =
+    columns.length * NODE_SPECS.useCase.width +
+    Math.max(0, columns.length - 1) * COLUMN_GAP +
+    INSET * 2
+  const height =
+    TITLE_BAND + rows * NODE_SPECS.useCase.height + Math.max(0, rows - 1) * ROW_GAP + INSET
 
-  const boundary = node('boundary', 'boundary', model.system, { x: 0, y: 0 }, {
-    width: snap(width),
-    height: snap(height),
-  })
+  const boundary = node(
+    'boundary',
+    'boundary',
+    model.system,
+    { x: 0, y: 0 },
+    {
+      width: snap(width),
+      height: snap(height),
+    },
+  )
 
   const nodes: UmlNode[] = [boundary]
   const edges: UmlEdge[] = []
@@ -74,9 +79,8 @@ export function layoutPlanilla(model: PlanillaModel, kind: DiagramKind = 'useCas
   const sides = splitSides(actors)
 
   for (const [side, group] of Object.entries(sides) as [Side, PlanillaActor[]][]) {
-    const x = side === 'left'
-      ? -NODE_SPECS.actor.width - ACTOR_GAP
-      : Number(boundary.width) + ACTOR_GAP
+    const x =
+      side === 'left' ? -NODE_SPECS.actor.width - ACTOR_GAP : Number(boundary.width) + ACTOR_GAP
 
     const ys = stackActors(group, columns, Number(boundary.height))
     group.forEach((actor, index) => {
@@ -203,7 +207,11 @@ function orderActors(actors: readonly PlanillaActor[]): PlanillaActor[] {
     for (let index = remaining.length - 1; index >= 0; index -= 1) {
       const actor = remaining[index] as PlanillaActor
       const parent = actor.generalizes ? actorKey(actor.generalizes) : null
-      if (parent !== null && !placed.has(parent) && actors.some((a) => actorKey(a.name) === parent)) {
+      if (
+        parent !== null &&
+        !placed.has(parent) &&
+        actors.some((a) => actorKey(a.name) === parent)
+      ) {
         continue
       }
       ordered.push(actor)
@@ -231,9 +239,10 @@ function stackActors(
   const ys: number[] = []
   group.forEach((actor, index) => {
     const column = columns.find((candidate) => candidate.actor === actorKey(actor.name))
-    const preferred = column && column.codes.length > 0
-      ? columnCenter(column.codes.length) - NODE_SPECS.actor.height / 2
-      : evenlySpaced(index, group.length, boundaryHeight)
+    const preferred =
+      column && column.codes.length > 0
+        ? columnCenter(column.codes.length) - NODE_SPECS.actor.height / 2
+        : evenlySpaced(index, group.length, boundaryHeight)
     const previous = ys[index - 1]
     ys.push(
       previous === undefined
@@ -304,7 +313,10 @@ function edge(kind: UmlEdgeKind, id: string, source: string, target: string): Um
 }
 
 function slug(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '')
 }
 
 function describe(model: PlanillaModel): string {

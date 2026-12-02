@@ -24,9 +24,7 @@ export default function BoundaryNode({ id, data, selected }: NodeProps<UmlNode>)
       }`}
       style={{
         background: data.fill ?? 'var(--uml-boundary-fill)',
-        border: `1.6px ${data.lineStyle} ${
-          data.stroke ?? 'var(--uml-boundary-stroke)'
-        }`,
+        border: `1.6px ${data.lineStyle} ${data.stroke ?? 'var(--uml-boundary-stroke)'}`,
       }}
     >
       <ResizeFrame kind="boundary" selected={selected ?? false} />

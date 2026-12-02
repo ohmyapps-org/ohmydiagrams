@@ -3,7 +3,6 @@ import type { UmlEdge, UmlNode } from '../types/uml'
 import { nodeRect, rectCenter, type Point } from '../uml/geometry'
 import type { BridgeMethod, BridgeParams, BridgeResult } from './protocol'
 
-
 /**
  * Where on the canvas a tool call happened, so the agent's face can go and
  * stand there while it works. Nothing here changes the document: a missing

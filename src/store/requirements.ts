@@ -42,10 +42,7 @@ interface RequirementsState {
   clear: () => void
 }
 
-type IdleState = Pick<
-  RequirementsState,
-  'status' | 'sourceName' | 'extractorLabel' | 'candidates'
->
+type IdleState = Pick<RequirementsState, 'status' | 'sourceName' | 'extractorLabel' | 'candidates'>
 
 const idle = (): IdleState => ({
   status: 'idle',

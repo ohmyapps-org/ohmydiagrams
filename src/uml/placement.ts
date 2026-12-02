@@ -60,8 +60,7 @@ export function avoidOverlap(nodes: readonly UmlNode[], point: Point): Point {
   while (
     nodes.some(
       (node) =>
-        Math.abs(node.position.x - candidate.x) < 1 &&
-        Math.abs(node.position.y - candidate.y) < 1,
+        Math.abs(node.position.x - candidate.x) < 1 && Math.abs(node.position.y - candidate.y) < 1,
     )
   ) {
     candidate = { x: snap(candidate.x + CASCADE), y: snap(candidate.y + CASCADE) }

@@ -62,17 +62,13 @@ test('an actor spelled without accents still matches the actor table', () => {
 test('«include» is stored from the base case to the included one', () => {
   const model = parsePlanilla(CATALOGUE)
   const include = model.relations.find((relation) => relation.kind === 'include')
-  expect(include).toEqual(
-    expect.objectContaining({ kind: 'include', from: 'CU-03', to: 'CU-N' }),
-  )
+  expect(include).toEqual(expect.objectContaining({ kind: 'include', from: 'CU-03', to: 'CU-N' }))
 })
 
 test('«extend» is stored from the extending case to the base one', () => {
   const model = parsePlanilla(CATALOGUE)
   const extend = model.relations.find((relation) => relation.kind === 'extend')
-  expect(extend).toEqual(
-    expect.objectContaining({ kind: 'extend', from: 'CU-21', to: 'CU-11' }),
-  )
+  expect(extend).toEqual(expect.objectContaining({ kind: 'extend', from: 'CU-21', to: 'CU-11' }))
 })
 
 const PLANILLAS = `# Especificación por planillas
@@ -116,7 +112,9 @@ test('the principal actor drops the parenthesis restating the hierarchy', () => 
 
 test('a planilla heading overrides the catalogue name', () => {
   // The catalogue writes "Iniciar sesion"; the planilla carries the accent.
-  const model = parsePlanilla(`${CATALOGUE}\n### CU-01 Iniciar sesión\n\n| Campo | Contenido |\n|---|---|\n| **Actor principal** | Solicitante |\n`)
+  const model = parsePlanilla(
+    `${CATALOGUE}\n### CU-01 Iniciar sesión\n\n| Campo | Contenido |\n|---|---|\n| **Actor principal** | Solicitante |\n`,
+  )
   expect(model.useCases.find((useCase) => useCase.code === 'CU-01')?.name).toBe('Iniciar sesión')
 })
 
@@ -151,9 +149,7 @@ test('the layout opens inside the rules it can control', () => {
 
 test('two actors on the same side never overlap', () => {
   const { document } = importPlanilla(CATALOGUE)
-  const actors = document.nodes
-    .filter((node) => nodeKindOf(node) === 'actor')
-    .map(nodeRect)
+  const actors = document.nodes.filter((node) => nodeKindOf(node) === 'actor').map(nodeRect)
 
   for (const a of actors) {
     for (const b of actors) {

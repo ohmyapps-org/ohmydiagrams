@@ -87,15 +87,7 @@ const SELF_HOST_EXAMPLES: readonly { label: string; url: string; model: string }
   { label: 'OpenRouter', url: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
 ]
 
-function Field({
-  label,
-  hint,
-  children,
-}: {
-  label: string
-  hint?: string
-  children: ReactNode
-}) {
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="mb-3 block">
       <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-faint">
@@ -162,8 +154,7 @@ export default function LlmSettings({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener('keydown', escape)
   }, [onClose])
 
-  const edit = (patch: Partial<LlmConfig>): void =>
-    setForm((value) => ({ ...value, ...patch }))
+  const edit = (patch: Partial<LlmConfig>): void => setForm((value) => ({ ...value, ...patch }))
 
   const active = advancedOpen ? undefined : findProvider(form.baseUrl)
 
@@ -205,8 +196,8 @@ export default function LlmSettings({ onClose }: { onClose: () => void }) {
           <div>
             <h2 className="text-[13.5px] font-semibold text-ink">Conectar un modelo</h2>
             <p className="mt-0.5 text-[11.5px] leading-snug text-muted">
-              Cualquier servidor con API compatible con OpenAI. Se usa para leer la
-              especificación de requisitos.
+              Cualquier servidor con API compatible con OpenAI. Se usa para leer la especificación
+              de requisitos.
             </p>
           </div>
           <button
@@ -336,9 +327,8 @@ export default function LlmSettings({ onClose }: { onClose: () => void }) {
         )}
 
         <p className="mb-3 text-[11px] leading-snug text-faint">
-          El texto de la especificación se envía a esa URL. El diagrama no sale del
-          navegador. Si el servidor está en otro dominio, tiene que permitir CORS
-          desde este origen.
+          El texto de la especificación se envía a esa URL. El diagrama no sale del navegador. Si el
+          servidor está en otro dominio, tiene que permitir CORS desde este origen.
         </p>
 
         <div className="mb-2 min-h-[16px]">
